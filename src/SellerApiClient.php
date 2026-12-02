@@ -40,6 +40,8 @@ class SellerApiClient
 
     public const SHIPMENT_DOCUMENT_PATH = '/rest/v1/logistics/seller/shipments/%s/document';
 
+    public const COLLECTION_ITEMS_MOVE_PATH = '/rest/v1/bookmark/seller/collection-items/move';
+
     public const API_KEY_HEADER = 'X-API-Key';
 
     public const IDEMPOTENCY_HEADER = 'Idempotency-Key';
@@ -169,6 +171,15 @@ class SellerApiClient
         $path = sprintf(self::SHIPMENT_DOCUMENT_PATH, rawurlencode($shipmentId)).'?'.http_build_query(['type' => $type]);
 
         return $this->send($this->api('GET', $path)->withHeader(self::ACCEPT_HEADER, self::PDF))->getBody();
+    }
+
+    public function moveCollectionItems(?string $collectionId, array $advertisementIds = [], array $modelNodeIds = []): void
+    {
+        $this->json('PUT', self::COLLECTION_ITEMS_MOVE_PATH, [
+            'advertisementIds' => $advertisementIds,
+            'modelNodeIds' => $modelNodeIds,
+            'collectionId' => $collectionId,
+        ]);
     }
 
     public function put(string $url, array $headers, StreamInterface|string $content): ResponseInterface
