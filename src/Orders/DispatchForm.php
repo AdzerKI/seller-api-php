@@ -2,18 +2,22 @@
 
 namespace Opotopo\SellerApi\Orders;
 
+use Opotopo\SellerApi\Api\Model\DeliveryDocumentType;
+use Opotopo\SellerApi\Api\Model\DispatchFulfillmentRequestDto;
+use Opotopo\SellerApi\Api\Model\FulfillmentMethod;
+use Opotopo\SellerApi\Api\Model\FulfillmentResponseDto;
 use Opotopo\SellerApi\Catalog\Parcel;
 use Opotopo\SellerApi\JsonNumber;
 
 final class DispatchForm
 {
-    public const OWN_DELIVERY = 'COURIER';
+    public const OWN_DELIVERY = FulfillmentMethod::COURIER;
 
-    public const PICKUP = 'SELLER_PICKUP';
+    public const PICKUP = FulfillmentMethod::SELLER_PICKUP;
 
-    public const CARRIER = ['CARRIER_DELIVERY', 'CARRIER_POINT'];
+    public const CARRIER = [FulfillmentMethod::CARRIER_DELIVERY, FulfillmentMethod::CARRIER_POINT];
 
-    public const DOCUMENTS = ['LABEL', 'WAYBILL'];
+    public const DOCUMENTS = [DeliveryDocumentType::LABEL, DeliveryDocumentType::WAYBILL];
 
     public const TRACKING = ['carrierName', 'trackingNumber', 'trackingUrl'];
 
@@ -32,26 +36,29 @@ final class DispatchForm
      * @throws InvalidPlace
      * @throws MissingTrackingNumber
      */
-    public static function request(array $fulfillment, array $fields, array $places, callable $grams, callable $centimeters): array
-    {
-        $method = $fulfillment['method'];
-
-        return match (true) {
-            $method === self::OWN_DELIVERY => self::tracking($fulfillment, $fields),
-            in_array($method, self::CARRIER, true) => array_filter(
+    public static function request(
+        FulfillmentResponseDto $fulfillment,
+        array $fields,
+        array $places,
+        callable $grams,
+        callable $centimeters,
+    ): DispatchFulfillmentRequestDto {
+        return new DispatchFulfillmentRequestDto(match (true) {
+            $fulfillment->method === self::OWN_DELIVERY => self::tracking($fulfillment, $fields),
+            in_array($fulfillment->method, self::CARRIER, true) => array_filter(
                 self::texts($fields, [self::DROP_OFF_POINT]) + ['places' => self::places($fulfillment, $places, $grams, $centimeters)],
             ),
             default => [],
-        };
+        });
     }
 
     /**
      * @return array<string, string>
      */
-    private static function tracking(array $fulfillment, array $fields): array
+    private static function tracking(FulfillmentResponseDto $fulfillment, array $fields): array
     {
         $tracking = self::texts($fields, self::TRACKING);
-        if ($fulfillment['trackingRequired'] && ! isset($tracking['trackingNumber'])) {
+        if ($fulfillment->trackingRequired && ! isset($tracking['trackingNumber'])) {
             throw new MissingTrackingNumber;
         }
 
@@ -75,7 +82,7 @@ final class DispatchForm
         return $texts;
     }
 
-    private static function places(array $fulfillment, array $places, callable $grams, callable $centimeters): array
+    private static function places(FulfillmentResponseDto $fulfillment, array $places, callable $grams, callable $centimeters): array
     {
         $lines = array_flip(array_column($fulfillment['items'], 'id'));
         $requested = [];

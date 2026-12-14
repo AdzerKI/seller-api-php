@@ -1,0 +1,40 @@
+<?php
+
+namespace Opotopo\SellerApi\Api\Model;
+
+/**
+ * @property-read string $name
+ * @property-read float|null $price
+ * @property-read string|null $priceUnit
+ * @property-read array<string, string>|null $attributes
+ * @property-read bool|null $includes3dModel
+ * @property-read list<string>|null $fileUrls
+ * @property-read list<string>|null $fileIds
+ * @property-read int|null $updateMonths
+ * @property-read string|null $imageFileId
+ * @property-read string|null $imageUrl
+ */
+final class SellerCatalogVariantDto extends \Opotopo\SellerApi\ApiModel
+{
+    protected const TYPES = [
+    ];
+
+    /**
+     * @param  array{
+     *     name: string,
+     *     price?: float,
+     *     priceUnit?: string,
+     *     attributes?: array<string, string>,
+     *     includes3dModel?: bool,
+     *     fileUrls?: list<string>,
+     *     fileIds?: list<string>,
+     *     updateMonths?: int,
+     *     imageFileId?: string,
+     *     imageUrl?: string,
+     * }  $data
+     */
+    public function __construct(array $data = [])
+    {
+        parent::__construct($data);
+    }
+}

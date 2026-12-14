@@ -4,12 +4,16 @@ namespace Opotopo\SellerApi\Sync;
 
 use DateTimeImmutable;
 use InvalidArgumentException;
+use Opotopo\SellerApi\Api\AdvertisementApi;
+use Opotopo\SellerApi\Api\Model\SellerCatalogSyncRequestDto;
+use Opotopo\SellerApi\Api\Model\SellerUploadGallery;
 use Opotopo\SellerApi\ApiException;
 use Opotopo\SellerApi\Catalog\CatalogSource;
 use Opotopo\SellerApi\Catalog\Item;
 use Opotopo\SellerApi\Catalog\ItemBuilder;
 use Opotopo\SellerApi\Catalog\ItemFailure;
 use Opotopo\SellerApi\Catalog\KeyedCatalogSource;
+use Opotopo\SellerApi\ClientConfig;
 use Opotopo\SellerApi\Files\FileUploader;
 use Opotopo\SellerApi\SellerApiClient;
 
@@ -25,14 +29,22 @@ final class Synchronizer
 
     private const REASON_SEPARATOR = ':';
 
+    private const NOT_FOUND = 404;
+
+    private readonly AdvertisementApi $advertisements;
+
+    private readonly ClientConfig $config;
+
     private readonly ItemBuilder $builder;
 
     public function __construct(
-        private readonly SellerApiClient $client,
+        SellerApiClient $client,
         private readonly FileUploader $files,
         private readonly ItemStore $store,
         private readonly int $batch,
     ) {
+        $this->advertisements = new AdvertisementApi($client);
+        $this->config = $client->config;
         $this->builder = new ItemBuilder;
     }
 
@@ -98,7 +110,7 @@ final class Synchronizer
         }
         foreach ($gone as $state) {
             if ($state->advertisementId !== null) {
-                $this->client->archive($state->advertisementId);
+                $this->archive($state->advertisementId);
             }
         }
         $this->store->delete($name, array_values(array_map(fn (ItemState $state) => $state->key, $gone)));
@@ -129,7 +141,7 @@ final class Synchronizer
             return;
         }
         try {
-            $response = $this->client->sync($payloads, self::idempotencyKey());
+            $response = $this->advertisements->syncCatalog($this->request($payloads, ['publish' => $this->config->publish]));
         } catch (ApiException $failure) {
             $this->rejected($catalog, $ready, $known, $report, $reupload, $failure);
 
@@ -153,6 +165,24 @@ final class Synchronizer
         }
         if ($retry !== []) {
             $this->send($catalog, $retry, $known, $report, false);
+        }
+    }
+
+    private function request(array $items, array $options = []): SellerCatalogSyncRequestDto
+    {
+        $owner = $this->config->organizationId === null ? [] : ['organizationId' => $this->config->organizationId];
+
+        return new SellerCatalogSyncRequestDto(['items' => $items] + $owner + $options);
+    }
+
+    private function archive(string $advertisementId): void
+    {
+        try {
+            $this->advertisements->deleteAd($advertisementId);
+        } catch (ApiException $failure) {
+            if ($failure->status() !== self::NOT_FOUND) {
+                throw $failure;
+            }
         }
     }
 
@@ -180,7 +210,9 @@ final class Synchronizer
         if ($withFiles === []) {
             return [];
         }
-        $response = $this->client->syncCategories(array_values(array_map(fn (Item $item) => $item->payload, $withFiles)));
+        $response = $this->advertisements->resolveCatalogCategories(
+            $this->request(array_values(array_map(fn (Item $item) => $item->payload, $withFiles))),
+        );
         $categories = [];
         foreach (array_keys($withFiles) as $position => $index) {
             $result = $response['results'][$position] ?? [];
@@ -205,19 +237,19 @@ final class Synchronizer
             return $payload;
         }
         if ($item->imageFiles !== []) {
-            $payload['imageFileIds'] = $this->upload($item->imageFiles, FileUploader::MAIN, $categoryId, $sources);
+            $payload['imageFileIds'] = $this->upload($item->imageFiles, SellerUploadGallery::MAIN, $categoryId, $sources);
         }
         if ($item->secondImageFile !== null) {
-            $payload['secondImageFileId'] = $this->upload([$item->secondImageFile], FileUploader::MAIN, $categoryId, $sources)[0];
+            $payload['secondImageFileId'] = $this->upload([$item->secondImageFile], SellerUploadGallery::MAIN, $categoryId, $sources)[0];
         }
         foreach ($item->variantFiles as $index => $files) {
             if ($files !== []) {
-                $payload['variants'][$index]['fileIds'] = $this->upload($files, FileUploader::PROJECT, $categoryId, $sources);
+                $payload['variants'][$index]['fileIds'] = $this->upload($files, SellerUploadGallery::PROJECT, $categoryId, $sources);
             }
         }
         foreach ($item->variantImageFiles as $index => $image) {
             if ($image !== null) {
-                $payload['variants'][$index]['imageFileId'] = $this->upload([$image], FileUploader::MAIN, $categoryId, $sources)[0];
+                $payload['variants'][$index]['imageFileId'] = $this->upload([$image], SellerUploadGallery::MAIN, $categoryId, $sources)[0];
             }
         }
 
@@ -263,7 +295,7 @@ final class Synchronizer
         $state = $known[$item->key] ?? null;
         $advertisementId = $result['advertisementId'] ?? null;
         if ($advertisementId !== null && $state?->advertisementId !== null && $state->advertisementId !== $advertisementId) {
-            $this->client->archive($state->advertisementId);
+            $this->archive($state->advertisementId);
         }
         $error = $result['error'] ?? null;
         $details = $error === null ? null : ($result['errorDetails'] ?? null);
@@ -307,14 +339,5 @@ final class Synchronizer
     {
         $this->store->save($catalog, $state);
         $known[$state->key] = $state;
-    }
-
-    private static function idempotencyKey(): string
-    {
-        $bytes = random_bytes(16);
-        $bytes[6] = chr(ord($bytes[6]) & 0x0F | 0x40);
-        $bytes[8] = chr(ord($bytes[8]) & 0x3F | 0x80);
-
-        return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($bytes), 4));
     }
 }

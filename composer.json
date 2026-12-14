@@ -1,6 +1,6 @@
 {
     "name": "opotopo/seller-api",
-    "description": "Клиент Seller API ОПОТОПО на PHP: синхронизация позиций каталога, загрузка файлов, приём вебхуков и выдача данных покупок",
+    "description": "Клиент Seller API Опотопо на PHP: синхронизация позиций каталога, загрузка файлов, приём вебхуков и выдача данных покупок",
     "type": "library",
     "license": "MIT",
     "keywords": ["opotopo", "seller-api", "catalog", "marketplace", "psr-18"],
