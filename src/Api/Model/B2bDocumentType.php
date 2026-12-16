@@ -17,4 +17,6 @@ final class B2bDocumentType
     public const WAYBILL = 'WAYBILL';
 
     public const SUPPLIER_ORDER = 'SUPPLIER_ORDER';
+
+    public const CLAIM = 'CLAIM';
 }

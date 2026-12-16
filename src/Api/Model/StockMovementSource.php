@@ -24,7 +24,13 @@ final class StockMovementSource
 
     public const SUPPLIER_ORDER = 'SUPPLIER_ORDER';
 
+    public const SUPPLIER_CLAIM = 'SUPPLIER_CLAIM';
+
     public const LEAD = 'LEAD';
 
     public const CHAIN_LINK = 'CHAIN_LINK';
+
+    public const TRANSFER_SHORTAGE = 'TRANSFER_SHORTAGE';
+
+    public const TRANSFER_SURPLUS = 'TRANSFER_SURPLUS';
 }

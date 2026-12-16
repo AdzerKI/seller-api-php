@@ -37,6 +37,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string|null $tariffCarrierName
  * @property-read float|null $deliveryPrice
  * @property-read \Opotopo\SellerApi\Api\Model\RefusalDeductionDto|null $refusalDeduction
+ * @property-read \Opotopo\SellerApi\Api\Model\SellerRefusalDto|null $sellerRefusal
  * @property-read \Opotopo\SellerApi\Api\Model\ReturnTermsDto|null $returnTerms
  * @property-read float|null $sellerInstallationAmount
  * @property-read string|null $shipmentId
@@ -62,6 +63,7 @@ final class FulfillmentResponseDto extends \Opotopo\SellerApi\ApiModel
     protected const TYPES = [
         'pickupDueAt' => \DateTimeImmutable::class,
         'refusalDeduction' => \Opotopo\SellerApi\Api\Model\RefusalDeductionDto::class,
+        'sellerRefusal' => \Opotopo\SellerApi\Api\Model\SellerRefusalDto::class,
         'returnTerms' => \Opotopo\SellerApi\Api\Model\ReturnTermsDto::class,
         'dispatchDueAt' => \DateTimeImmutable::class,
         'dispatchedAt' => \DateTimeImmutable::class,
@@ -109,6 +111,7 @@ final class FulfillmentResponseDto extends \Opotopo\SellerApi\ApiModel
      *     tariffCarrierName?: string,
      *     deliveryPrice?: float,
      *     refusalDeduction?: \Opotopo\SellerApi\Api\Model\RefusalDeductionDto,
+     *     sellerRefusal?: \Opotopo\SellerApi\Api\Model\SellerRefusalDto,
      *     returnTerms?: \Opotopo\SellerApi\Api\Model\ReturnTermsDto,
      *     sellerInstallationAmount?: float,
      *     shipmentId?: string,

@@ -3,18 +3,18 @@
 namespace Opotopo\SellerApi\Api\Model;
 
 /**
- * @property-read string $url
- * @property-read list<string> $events
+ * @property-read string $fileId
+ * @property-read string|null $description
  */
-final class ApiKeyWebhookCreateRequestDto extends \Opotopo\SellerApi\ApiModel
+final class AddDisputeEvidenceRequestDto extends \Opotopo\SellerApi\ApiModel
 {
     protected const TYPES = [
     ];
 
     /**
      * @param  array{
-     *     url: string,
-     *     events: list<string>,
+     *     fileId: string,
+     *     description?: string|null,
      * }  $data
      */
     public function __construct(array $data = [])

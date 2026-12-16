@@ -26,9 +26,13 @@ final class EntityType
 
     public const API_KEY = 'API_KEY';
 
+    public const SANDBOX = 'SANDBOX';
+
     public const CLIENT_APP_AUTHORIZATION = 'CLIENT_APP_AUTHORIZATION';
 
     public const CLIENT_APP_CONNECTION = 'CLIENT_APP_CONNECTION';
+
+    public const DEVELOPER_APP = 'DEVELOPER_APP';
 
     public const STAFF_ROLE = 'STAFF_ROLE';
 
@@ -235,6 +239,8 @@ final class EntityType
     public const SHIPMENT = 'SHIPMENT';
 
     public const SHIPMENT_CLAIM = 'SHIPMENT_CLAIM';
+
+    public const SHIPMENT_BATCH = 'SHIPMENT_BATCH';
 
     public const VEHICLE = 'VEHICLE';
 
@@ -446,6 +452,8 @@ final class EntityType
 
     public const SPECIFICATION_TEMPLATE = 'SPECIFICATION_TEMPLATE';
 
+    public const UTM_REQUEST = 'UTM_REQUEST';
+
     public const CHANNEL_CONNECTION = 'CHANNEL_CONNECTION';
 
     public const CHANNEL_CALL = 'CHANNEL_CALL';
@@ -553,4 +561,14 @@ final class EntityType
     public const PURCHASE_PRICE_REQUEST = 'PURCHASE_PRICE_REQUEST';
 
     public const PURCHASE_ORDER = 'PURCHASE_ORDER';
+
+    public const CONTRACT_EXECUTION = 'CONTRACT_EXECUTION';
+
+    public const EXECUTION_STAGE = 'EXECUTION_STAGE';
+
+    public const PURCHASE_BUDGET = 'PURCHASE_BUDGET';
+
+    public const RECURRING_REQUISITION = 'RECURRING_REQUISITION';
+
+    public const PRICE_AGREEMENT = 'PRICE_AGREEMENT';
 }

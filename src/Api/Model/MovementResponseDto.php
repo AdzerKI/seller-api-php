@@ -18,6 +18,8 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string $source
  * @property-read string $state
  * @property-read \DateTimeImmutable|null $postedAt
+ * @property-read bool $acceptance
+ * @property-read \DateTimeImmutable|null $receivedAt
  * @property-read string|null $reversedMovementId
  * @property-read bool $cancellable
  * @property-read list<\Opotopo\SellerApi\Api\Model\MovementLineDto> $lines
@@ -32,7 +34,12 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read \Opotopo\SellerApi\Api\Model\RecurrenceRule|null $debtRecurrence
  * @property-read string|null $buyerPhone
  * @property-read string|null $buyerEmail
+ * @property-read \Opotopo\SellerApi\Api\Model\VeterinaryRecipientDto|null $recipient
+ * @property-read string|null $vehicleNumber
+ * @property-read string|null $transportStorage
  * @property-read list<\Opotopo\SellerApi\Api\Model\MovementReceiptDto> $receipts
+ * @property-read list<\Opotopo\SellerApi\Api\Model\MovementVeterinaryDto> $veterinary
+ * @property-read list<\Opotopo\SellerApi\Api\Model\EgaisOperationDto> $egais
  * @property-read float $quantity
  * @property-read float|null $amount
  * @property-read float|null $goodsAmount
@@ -43,12 +50,16 @@ final class MovementResponseDto extends \Opotopo\SellerApi\ApiModel
 {
     protected const TYPES = [
         'postedAt' => \DateTimeImmutable::class,
+        'receivedAt' => \DateTimeImmutable::class,
         'lines' => [\Opotopo\SellerApi\Api\Model\MovementLineDto::class],
         'pendingLines' => [\Opotopo\SellerApi\Api\Model\MovementPendingLineDto::class],
         'payments' => [\Opotopo\SellerApi\Api\Model\MovementPaymentDto::class],
         'debtDueOn' => \DateTimeImmutable::class,
         'debtRecurrence' => \Opotopo\SellerApi\Api\Model\RecurrenceRule::class,
+        'recipient' => \Opotopo\SellerApi\Api\Model\VeterinaryRecipientDto::class,
         'receipts' => [\Opotopo\SellerApi\Api\Model\MovementReceiptDto::class],
+        'veterinary' => [\Opotopo\SellerApi\Api\Model\MovementVeterinaryDto::class],
+        'egais' => [\Opotopo\SellerApi\Api\Model\EgaisOperationDto::class],
         'createdAt' => \DateTimeImmutable::class,
     ];
 
@@ -69,6 +80,8 @@ final class MovementResponseDto extends \Opotopo\SellerApi\ApiModel
      *     source: string,
      *     state: string,
      *     postedAt?: string,
+     *     acceptance: bool,
+     *     receivedAt?: string,
      *     reversedMovementId?: string,
      *     cancellable: bool,
      *     lines: list<\Opotopo\SellerApi\Api\Model\MovementLineDto>,
@@ -83,7 +96,12 @@ final class MovementResponseDto extends \Opotopo\SellerApi\ApiModel
      *     debtRecurrence?: \Opotopo\SellerApi\Api\Model\RecurrenceRule,
      *     buyerPhone?: string,
      *     buyerEmail?: string,
+     *     recipient?: \Opotopo\SellerApi\Api\Model\VeterinaryRecipientDto,
+     *     vehicleNumber?: string,
+     *     transportStorage?: string,
      *     receipts: list<\Opotopo\SellerApi\Api\Model\MovementReceiptDto>,
+     *     veterinary: list<\Opotopo\SellerApi\Api\Model\MovementVeterinaryDto>,
+     *     egais: list<\Opotopo\SellerApi\Api\Model\EgaisOperationDto>,
      *     quantity: float,
      *     amount?: float,
      *     goodsAmount?: float,

@@ -5,6 +5,7 @@ namespace Opotopo\SellerApi\Api\Model;
 /**
  * @property-read string $advertisementId
  * @property-read string $title
+ * @property-read string $mode
  * @property-read list<\Opotopo\SellerApi\Api\Model\BookingServiceVariant> $variants
  * @property-read list<\Opotopo\SellerApi\Api\Model\BookingRequirementDto> $requirements
  */
@@ -19,6 +20,7 @@ final class BookingDeskServiceResponseDto extends \Opotopo\SellerApi\ApiModel
      * @param  array{
      *     advertisementId: string,
      *     title: string,
+     *     mode: string,
      *     variants: list<\Opotopo\SellerApi\Api\Model\BookingServiceVariant>,
      *     requirements: list<\Opotopo\SellerApi\Api\Model\BookingRequirementDto>,
      * }  $data

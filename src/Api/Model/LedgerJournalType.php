@@ -1,0 +1,70 @@
+<?php
+
+namespace Opotopo\SellerApi\Api\Model;
+
+final class LedgerJournalType
+{
+    public const WALLET_TOPUP = 'WALLET_TOPUP';
+
+    public const WALLET_SPEND = 'WALLET_SPEND';
+
+    public const WALLET_RELEASE = 'WALLET_RELEASE';
+
+    public const REFUND = 'REFUND';
+
+    public const TOPUP_REFUND = 'TOPUP_REFUND';
+
+    public const TOPUP_REFUND_REVERSAL = 'TOPUP_REFUND_REVERSAL';
+
+    public const EARNINGS_ADJUSTMENT = 'EARNINGS_ADJUSTMENT';
+
+    public const CREDIT_ADJUSTMENT = 'CREDIT_ADJUSTMENT';
+
+    public const COMMISSION = 'COMMISSION';
+
+    public const COMMISSION_REVERSAL = 'COMMISSION_REVERSAL';
+
+    public const SELLER_PAYOUT = 'SELLER_PAYOUT';
+
+    public const SELLER_PAYOUT_REVERSAL = 'SELLER_PAYOUT_REVERSAL';
+
+    public const FULFILLMENT_HOLD = 'FULFILLMENT_HOLD';
+
+    public const FULFILLMENT_SETTLE = 'FULFILLMENT_SETTLE';
+
+    public const FULFILLMENT_RELEASE = 'FULFILLMENT_RELEASE';
+
+    public const DELIVERY_COST = 'DELIVERY_COST';
+
+    public const DELIVERY_COST_REVERSAL = 'DELIVERY_COST_REVERSAL';
+
+    public const DELIVERY_COST_ADJUSTMENT = 'DELIVERY_COST_ADJUSTMENT';
+
+    public const DELIVERY_RETURN_COST = 'DELIVERY_RETURN_COST';
+
+    public const DELIVERY_COST_CHARGE = 'DELIVERY_COST_CHARGE';
+
+    public const ACQUIRING_FEE_CHARGE = 'ACQUIRING_FEE_CHARGE';
+
+    public const CARRIER_CLAIM_REIMBURSEMENT = 'CARRIER_CLAIM_REIMBURSEMENT';
+
+    public const WITHDRAWAL_HOLD = 'WITHDRAWAL_HOLD';
+
+    public const WITHDRAWAL_SETTLE = 'WITHDRAWAL_SETTLE';
+
+    public const WITHDRAWAL_RELEASE = 'WITHDRAWAL_RELEASE';
+
+    public const LOYALTY_EARN = 'LOYALTY_EARN';
+
+    public const LOYALTY_SPEND = 'LOYALTY_SPEND';
+
+    public const REFERRAL_REWARD = 'REFERRAL_REWARD';
+
+    public const PARTNER_REWARD = 'PARTNER_REWARD';
+
+    public const SUBMISSION_PROOF_CREDIT = 'SUBMISSION_PROOF_CREDIT';
+
+    public const SUBSCRIPTION_CHARGE = 'SUBSCRIPTION_CHARGE';
+
+    public const SANDBOX_CREDIT = 'SANDBOX_CREDIT';
+}

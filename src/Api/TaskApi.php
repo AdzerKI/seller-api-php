@@ -18,6 +18,8 @@ final class TaskApi
 
     public const BOOKING_CANCEL_SESSION = '/rest/v1/task/seller/booking/sessions/{id}/cancel';
 
+    public const BOOKING_CLOSE_DAYS = '/rest/v1/task/seller/booking/resources/{id}/closed-days';
+
     public const BOOKING_MOVE = '/rest/v1/task/seller/booking/bookings/{id}/move';
 
     public const BOOKING_MOVE_VISIT = '/rest/v1/task/seller/booking/bookings/{id}/visit-move';
@@ -33,6 +35,10 @@ final class TaskApi
     public const BOOKING_SESSIONS = '/rest/v1/task/seller/booking/sessions';
 
     public const BOOKING_SLOTS = '/rest/v1/task/seller/booking/slots';
+
+    public const BOOKING_STAY_DAYS = '/rest/v1/task/seller/booking/stay-days';
+
+    public const BOOKING_STAY_QUOTES = '/rest/v1/task/seller/booking/stay-quotes';
 
     public const BOOKING_VISIT_SLOTS = '/rest/v1/task/seller/booking/visit-slots';
 
@@ -167,6 +173,27 @@ final class TaskApi
             path: ['id' => $id],
             idempotencyKey: $idempotencyKey ?? SellerApiClient::idempotencyKey(),
         ));
+    }
+
+    /**
+     * Закрыть либо открыть даты объекта аренды ключом Seller API
+     *
+     * @param  string  $id
+     * @param  \Opotopo\SellerApi\Api\Model\BookingClosedDaysRequestDto  $request
+     *
+     * @throws \Opotopo\SellerApi\ApiException
+     * @throws \Psr\Http\Client\ClientExceptionInterface
+     */
+    public function bookingCloseDays(
+        string $id,
+        \Opotopo\SellerApi\Api\Model\BookingClosedDaysRequestDto $request,
+    ): void {
+        $this->client->json(
+            'PUT',
+            self::BOOKING_CLOSE_DAYS,
+            path: ['id' => $id],
+            body: $request,
+        );
     }
 
     /**
@@ -347,6 +374,51 @@ final class TaskApi
                 'variantId' => $variantId,
                 'resourceId' => $resourceId,
             ],
+        ));
+    }
+
+    /**
+     * Дни объектов аренды за период ключом Seller API
+     *
+     * @param  string  $advertisementId
+     * @param  \DateTimeInterface  $from
+     * @param  \DateTimeInterface  $to
+     *
+     * @throws \Opotopo\SellerApi\ApiException
+     * @throws \Psr\Http\Client\ClientExceptionInterface
+     */
+    public function bookingStayDays(
+        string $advertisementId,
+        \DateTimeInterface $from,
+        \DateTimeInterface $to,
+    ): \Opotopo\SellerApi\Api\Model\BookingDeskStayDaysResponseDto {
+        return new \Opotopo\SellerApi\Api\Model\BookingDeskStayDaysResponseDto($this->client->json(
+            'GET',
+            self::BOOKING_STAY_DAYS,
+            query: [
+                'advertisementId' => $advertisementId,
+                'from' => $from->format('Y-m-d'),
+                'to' => $to->format('Y-m-d'),
+            ],
+        ));
+    }
+
+    /**
+     * Доступность и итог аренды за срок ключом Seller API
+     *
+     * @param  \Opotopo\SellerApi\Api\Model\BookingStayQuotesRequestDto  $request
+     * @return list<Model\BookingStayQuoteResponseDto>
+     *
+     * @throws \Opotopo\SellerApi\ApiException
+     * @throws \Psr\Http\Client\ClientExceptionInterface
+     */
+    public function bookingStayQuotes(
+        \Opotopo\SellerApi\Api\Model\BookingStayQuotesRequestDto $request,
+    ): array {
+        return Model\BookingStayQuoteResponseDto::list($this->client->json(
+            'POST',
+            self::BOOKING_STAY_QUOTES,
+            body: $request,
         ));
     }
 

@@ -19,4 +19,8 @@ final class StockMovementType
     public const STOCKTAKE = 'STOCKTAKE';
 
     public const ASSEMBLY = 'ASSEMBLY';
+
+    public const PLACEMENT = 'PLACEMENT';
+
+    public const REVALUATION = 'REVALUATION';
 }

@@ -10,9 +10,11 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string|null $variantName
  * @property-read \DateTimeImmutable $startsAt
  * @property-read \DateTimeImmutable $endsAt
+ * @property-read \Opotopo\SellerApi\Api\Model\BookingStay|null $stay
  * @property-read string $status
  * @property-read \DateTimeImmutable|null $expiresAt
  * @property-read \DateTimeImmutable|null $changeableUntil
+ * @property-read int|null $refundPercent
  * @property-read string|null $guestKey
  * @property-read list<string> $resourceIds
  * @property-read string|null $contactName
@@ -23,6 +25,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string|null $visitId
  * @property-read list<\Opotopo\SellerApi\Api\Model\BookingVisitLineResponseDto> $visit
  * @property-read bool $restDue
+ * @property-read float|null $depositHeld
  * @property-read string $source
  * @property-read string|null $sourcePage
  */
@@ -31,6 +34,7 @@ final class BookingResponseDto extends \Opotopo\SellerApi\ApiModel
     protected const TYPES = [
         'startsAt' => \DateTimeImmutable::class,
         'endsAt' => \DateTimeImmutable::class,
+        'stay' => \Opotopo\SellerApi\Api\Model\BookingStay::class,
         'expiresAt' => \DateTimeImmutable::class,
         'changeableUntil' => \DateTimeImmutable::class,
         'visit' => [\Opotopo\SellerApi\Api\Model\BookingVisitLineResponseDto::class],
@@ -45,9 +49,11 @@ final class BookingResponseDto extends \Opotopo\SellerApi\ApiModel
      *     variantName?: string,
      *     startsAt: string,
      *     endsAt: string,
+     *     stay?: \Opotopo\SellerApi\Api\Model\BookingStay,
      *     status: string,
      *     expiresAt?: string,
      *     changeableUntil?: string,
+     *     refundPercent?: int,
      *     guestKey?: string,
      *     resourceIds: list<string>,
      *     contactName?: string,
@@ -58,6 +64,7 @@ final class BookingResponseDto extends \Opotopo\SellerApi\ApiModel
      *     visitId?: string,
      *     visit: list<\Opotopo\SellerApi\Api\Model\BookingVisitLineResponseDto>,
      *     restDue: bool,
+     *     depositHeld?: float,
      *     source: string,
      *     sourcePage?: string,
      * }  $data

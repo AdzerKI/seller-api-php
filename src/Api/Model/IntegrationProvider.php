@@ -72,6 +72,10 @@ final class IntegrationProvider
 
     public const CRPT = 'CRPT';
 
+    public const VETIS = 'VETIS';
+
+    public const EGAIS = 'EGAIS';
+
     public const PHOTON = 'PHOTON';
 
     public const VALHALLA = 'VALHALLA';
@@ -143,6 +147,8 @@ final class IntegrationProvider
     public const GSMARENA = 'GSMARENA';
 
     public const BIKEZ = 'BIKEZ';
+
+    public const SMARTPRIX = 'SMARTPRIX';
 
     public const DNS_SHOP = 'DNS_SHOP';
 

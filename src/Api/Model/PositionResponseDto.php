@@ -27,11 +27,14 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read float $availableQuantity
  * @property-read float|null $minQuantity
  * @property-read bool $low
+ * @property-read int|null $leadDays
  * @property-read bool $expiryTracked
  * @property-read bool $expiring
  * @property-read bool $serialTracked
  * @property-read bool $marked
  * @property-read int|null $warrantyMonths
+ * @property-read bool $veterinary
+ * @property-read list<\Opotopo\SellerApi\Api\Model\EgaisProductDto> $egaisProducts
  * @property-read bool $serialsMissing
  * @property-read float|null $costPrice
  * @property-read list<\Opotopo\SellerApi\Api\Model\StockLineDto> $stock
@@ -42,6 +45,7 @@ final class PositionResponseDto extends \Opotopo\SellerApi\ApiModel
     protected const TYPES = [
         'publishedAt' => \DateTimeImmutable::class,
         'soldAt' => \DateTimeImmutable::class,
+        'egaisProducts' => [\Opotopo\SellerApi\Api\Model\EgaisProductDto::class],
         'stock' => [\Opotopo\SellerApi\Api\Model\StockLineDto::class],
     ];
 
@@ -71,11 +75,14 @@ final class PositionResponseDto extends \Opotopo\SellerApi\ApiModel
      *     availableQuantity: float,
      *     minQuantity?: float,
      *     low: bool,
+     *     leadDays?: int,
      *     expiryTracked: bool,
      *     expiring: bool,
      *     serialTracked: bool,
      *     marked: bool,
      *     warrantyMonths?: int,
+     *     veterinary: bool,
+     *     egaisProducts: list<\Opotopo\SellerApi\Api\Model\EgaisProductDto>,
      *     serialsMissing: bool,
      *     costPrice?: float,
      *     stock: list<\Opotopo\SellerApi\Api\Model\StockLineDto>,

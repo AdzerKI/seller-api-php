@@ -25,4 +25,6 @@ final class LeadSource
     public const CHANNEL = 'CHANNEL';
 
     public const SITE = 'SITE';
+
+    public const SELLER_ORDER = 'SELLER_ORDER';
 }

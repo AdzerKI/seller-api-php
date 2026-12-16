@@ -6,6 +6,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string $type
  * @property-read string $locationId
  * @property-read string|null $targetLocationId
+ * @property-read bool|null $acceptance
  * @property-read string|null $counterpartyId
  * @property-read string|null $note
  * @property-read list<\Opotopo\SellerApi\Api\Model\MovementPaymentDto>|null $payments
@@ -14,6 +15,9 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read \Opotopo\SellerApi\Api\Model\RecurrenceRule|null $debtRecurrence
  * @property-read string|null $buyerPhone
  * @property-read string|null $buyerEmail
+ * @property-read \Opotopo\SellerApi\Api\Model\VeterinaryRecipientDto|null $recipient
+ * @property-read string|null $vehicleNumber
+ * @property-read string|null $transportStorage
  * @property-read bool|null $allowCorrection
  * @property-read list<\Opotopo\SellerApi\Api\Model\MovementLineRequestDto> $lines
  */
@@ -23,6 +27,7 @@ final class MovementRequestDto extends \Opotopo\SellerApi\ApiModel
         'payments' => [\Opotopo\SellerApi\Api\Model\MovementPaymentDto::class],
         'debtDueOn' => \DateTimeImmutable::class,
         'debtRecurrence' => \Opotopo\SellerApi\Api\Model\RecurrenceRule::class,
+        'recipient' => \Opotopo\SellerApi\Api\Model\VeterinaryRecipientDto::class,
         'lines' => [\Opotopo\SellerApi\Api\Model\MovementLineRequestDto::class],
     ];
 
@@ -31,6 +36,7 @@ final class MovementRequestDto extends \Opotopo\SellerApi\ApiModel
      *     type: string,
      *     locationId: string,
      *     targetLocationId?: string|null,
+     *     acceptance?: bool|null,
      *     counterpartyId?: string|null,
      *     note?: string|null,
      *     payments?: list<\Opotopo\SellerApi\Api\Model\MovementPaymentDto>|null,
@@ -39,6 +45,9 @@ final class MovementRequestDto extends \Opotopo\SellerApi\ApiModel
      *     debtRecurrence?: \Opotopo\SellerApi\Api\Model\RecurrenceRule|null,
      *     buyerPhone?: string|null,
      *     buyerEmail?: string|null,
+     *     recipient?: \Opotopo\SellerApi\Api\Model\VeterinaryRecipientDto|null,
+     *     vehicleNumber?: string|null,
+     *     transportStorage?: string|null,
      *     allowCorrection?: bool|null,
      *     lines: list<\Opotopo\SellerApi\Api\Model\MovementLineRequestDto>,
      * }  $data

@@ -66,6 +66,8 @@ final class FileBucket
 
     public const SERVICE_LOGOS = 'SERVICE_LOGOS';
 
+    public const DEVELOPER_APP_LOGOS = 'DEVELOPER_APP_LOGOS';
+
     public const SELLER_PAGE_MEDIA = 'SELLER_PAGE_MEDIA';
 
     public const KB_ARTICLE_MEDIA = 'KB_ARTICLE_MEDIA';

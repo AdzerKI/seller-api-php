@@ -23,4 +23,6 @@ final class AttributeSemanticRole
     public const FILE_FORMAT = 'FILE_FORMAT';
 
     public const FILE_KIND = 'FILE_KIND';
+
+    public const WARRANTY = 'WARRANTY';
 }
