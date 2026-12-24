@@ -16,6 +16,8 @@ final class DealApi
 
     public const INQUIRY_REJECT_SELLER_PROPOSAL = '/rest/v1/deal/seller/proposals/{proposalId}/reject';
 
+    public const INQUIRY_WITHDRAW_SELLER_PROPOSAL = '/rest/v1/deal/seller/proposals/{proposalId}/withdraw';
+
     public function __construct(private readonly SellerApiClient $client) {}
 
     /**
@@ -131,6 +133,26 @@ final class DealApi
         return new \Opotopo\SellerApi\Api\Model\ProposalResponseDto($this->client->json(
             'POST',
             self::INQUIRY_REJECT_SELLER_PROPOSAL,
+            path: ['proposalId' => $proposalId],
+            idempotencyKey: $idempotencyKey ?? SellerApiClient::idempotencyKey(),
+        ));
+    }
+
+    /**
+     * Отозвать условия исполнителя
+     *
+     * @param  string  $proposalId
+     *
+     * @throws \Opotopo\SellerApi\ApiException
+     * @throws \Psr\Http\Client\ClientExceptionInterface
+     */
+    public function inquiryWithdrawSellerProposal(
+        string $proposalId,
+        ?string $idempotencyKey = null,
+    ): \Opotopo\SellerApi\Api\Model\ProposalResponseDto {
+        return new \Opotopo\SellerApi\Api\Model\ProposalResponseDto($this->client->json(
+            'POST',
+            self::INQUIRY_WITHDRAW_SELLER_PROPOSAL,
             path: ['proposalId' => $proposalId],
             idempotencyKey: $idempotencyKey ?? SellerApiClient::idempotencyKey(),
         ));

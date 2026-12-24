@@ -36,6 +36,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read bool $veterinary
  * @property-read list<\Opotopo\SellerApi\Api\Model\EgaisProductDto> $egaisProducts
  * @property-read bool $serialsMissing
+ * @property-read bool $composed
  * @property-read float|null $costPrice
  * @property-read list<\Opotopo\SellerApi\Api\Model\StockLineDto> $stock
  * @property-read string|null $quantityUnit
@@ -84,6 +85,7 @@ final class PositionResponseDto extends \Opotopo\SellerApi\ApiModel
      *     veterinary: bool,
      *     egaisProducts: list<\Opotopo\SellerApi\Api\Model\EgaisProductDto>,
      *     serialsMissing: bool,
+     *     composed: bool,
      *     costPrice?: float,
      *     stock: list<\Opotopo\SellerApi\Api\Model\StockLineDto>,
      *     quantityUnit?: string,

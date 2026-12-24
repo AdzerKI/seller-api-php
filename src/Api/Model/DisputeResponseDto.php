@@ -20,12 +20,16 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string|null $resolution
  * @property-read string|null $appealReason
  * @property-read \DateTimeImmutable|null $appealedAt
+ * @property-read string|null $appealedBy
  * @property-read \DateTimeImmutable|null $appealUntil
  * @property-read \DateTimeImmutable|null $cancelledAt
  * @property-read string|null $cancelledBy
  * @property-read \DateTimeImmutable|null $resolutionDue
+ * @property-read \Opotopo\SellerApi\Api\Model\DisputedPositionDto|null $position
+ * @property-read int|null $initiatorDisputes
  * @property-read bool $own
  * @property-read list<string> $moderationActions
+ * @property-read list<string> $partyActions
  */
 final class DisputeResponseDto extends \Opotopo\SellerApi\ApiModel
 {
@@ -37,6 +41,7 @@ final class DisputeResponseDto extends \Opotopo\SellerApi\ApiModel
         'appealUntil' => \DateTimeImmutable::class,
         'cancelledAt' => \DateTimeImmutable::class,
         'resolutionDue' => \DateTimeImmutable::class,
+        'position' => \Opotopo\SellerApi\Api\Model\DisputedPositionDto::class,
     ];
 
     /**
@@ -58,12 +63,16 @@ final class DisputeResponseDto extends \Opotopo\SellerApi\ApiModel
      *     resolution?: string,
      *     appealReason?: string,
      *     appealedAt?: string,
+     *     appealedBy?: string,
      *     appealUntil?: string,
      *     cancelledAt?: string,
      *     cancelledBy?: string,
      *     resolutionDue?: string,
+     *     position?: \Opotopo\SellerApi\Api\Model\DisputedPositionDto,
+     *     initiatorDisputes?: int,
      *     own: bool,
      *     moderationActions: list<string>,
+     *     partyActions: list<string>,
      * }  $data
      */
     public function __construct(array $data = [])

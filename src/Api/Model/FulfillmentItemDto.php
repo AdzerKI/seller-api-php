@@ -20,7 +20,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read list<\Opotopo\SellerApi\Api\Model\DataDeliveryMaskDto> $dataDeliveries
  * @property-read string|null $buyerDataLabel
  * @property-read string|null $buyerData
- * @property-read bool $subscription
+ * @property-read string|null $subscriptionId
  * @property-read \Opotopo\SellerApi\Api\Model\FulfillmentItemIssuanceDto|null $issuance
  */
 final class FulfillmentItemDto extends \Opotopo\SellerApi\ApiModel
@@ -51,7 +51,7 @@ final class FulfillmentItemDto extends \Opotopo\SellerApi\ApiModel
      *     dataDeliveries: list<\Opotopo\SellerApi\Api\Model\DataDeliveryMaskDto>,
      *     buyerDataLabel?: string,
      *     buyerData?: string,
-     *     subscription: bool,
+     *     subscriptionId?: string,
      *     issuance?: \Opotopo\SellerApi\Api\Model\FulfillmentItemIssuanceDto,
      * }  $data
      */

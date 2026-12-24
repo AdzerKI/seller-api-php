@@ -19,6 +19,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read bool $isCompatibilityKey
  * @property-read bool $isInherited
  * @property-read bool $isVariantKey
+ * @property-read bool $isLineAxis
  * @property-read bool $showInListing
  * @property-read string $valueLevel
  * @property-read string $rank
@@ -67,6 +68,7 @@ final class CategoryAttributeDto extends \Opotopo\SellerApi\ApiModel
      *     isCompatibilityKey: bool,
      *     isInherited: bool,
      *     isVariantKey: bool,
+     *     isLineAxis: bool,
      *     showInListing: bool,
      *     valueLevel: string,
      *     rank: string,

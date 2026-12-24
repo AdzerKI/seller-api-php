@@ -32,9 +32,13 @@ final class AgentScope
 
     public const SHIPMENTS = 'SHIPMENTS';
 
+    public const FLEET = 'FLEET';
+
     public const ACCOUNTING = 'ACCOUNTING';
 
     public const TENDERS = 'TENDERS';
+
+    public const PRODUCTION = 'PRODUCTION';
 
     public const PURCHASING = 'PURCHASING';
 
@@ -49,6 +53,8 @@ final class AgentScope
     public const PARTNERSHIP = 'PARTNERSHIP';
 
     public const PUBLICATIONS = 'PUBLICATIONS';
+
+    public const KNOWLEDGE = 'KNOWLEDGE';
 
     public const EGAIS = 'EGAIS';
 

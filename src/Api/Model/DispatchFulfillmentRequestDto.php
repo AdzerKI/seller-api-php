@@ -9,11 +9,13 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string|null $senderAddressId
  * @property-read list<\Opotopo\SellerApi\Api\Model\DispatchPlaceDto>|null $places
  * @property-read string|null $dropOffPointId
+ * @property-read \Opotopo\SellerApi\Api\Model\DispatchContractTariffDto|null $contractTariff
  */
 final class DispatchFulfillmentRequestDto extends \Opotopo\SellerApi\ApiModel
 {
     protected const TYPES = [
         'places' => [\Opotopo\SellerApi\Api\Model\DispatchPlaceDto::class],
+        'contractTariff' => \Opotopo\SellerApi\Api\Model\DispatchContractTariffDto::class,
     ];
 
     /**
@@ -24,6 +26,7 @@ final class DispatchFulfillmentRequestDto extends \Opotopo\SellerApi\ApiModel
      *     senderAddressId?: string|null,
      *     places?: list<\Opotopo\SellerApi\Api\Model\DispatchPlaceDto>|null,
      *     dropOffPointId?: string|null,
+     *     contractTariff?: \Opotopo\SellerApi\Api\Model\DispatchContractTariffDto|null,
      * }  $data
      */
     public function __construct(array $data = [])

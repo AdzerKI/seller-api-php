@@ -10,6 +10,10 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read float $price
  * @property-read string|null $variantId
  * @property-read int|null $productionDays
+ * @property-read int|null $revisions
+ * @property-read int|null $subscriptionPeriodCount
+ * @property-read string|null $subscriptionPeriodUnit
+ * @property-read bool $workTerms
  * @property-read \DateTimeImmutable|null $validUntil
  * @property-read string|null $terms
  * @property-read string|null $fileId
@@ -37,6 +41,10 @@ final class ProposalResponseDto extends \Opotopo\SellerApi\ApiModel
      *     price: float,
      *     variantId?: string,
      *     productionDays?: int,
+     *     revisions?: int,
+     *     subscriptionPeriodCount?: int,
+     *     subscriptionPeriodUnit?: string,
+     *     workTerms: bool,
      *     validUntil?: string,
      *     terms?: string,
      *     fileId?: string,

@@ -28,9 +28,15 @@ final class StockMovementSource
 
     public const LEAD = 'LEAD';
 
-    public const CHAIN_LINK = 'CHAIN_LINK';
+    public const PRODUCTION_RELEASE = 'PRODUCTION_RELEASE';
+
+    public const PRODUCTION_SCRAP = 'PRODUCTION_SCRAP';
+
+    public const PRODUCTION_TRANSFER = 'PRODUCTION_TRANSFER';
 
     public const TRANSFER_SHORTAGE = 'TRANSFER_SHORTAGE';
 
     public const TRANSFER_SURPLUS = 'TRANSFER_SURPLUS';
+
+    public const MAINTENANCE_WORK = 'MAINTENANCE_WORK';
 }

@@ -116,6 +116,8 @@ final class IntegrationProvider
 
     public const DELLIN = 'DELLIN';
 
+    public const PECOM = 'PECOM';
+
     public const NATIONAL_CATALOG = 'NATIONAL_CATALOG';
 
     public const ICECAT = 'ICECAT';

@@ -18,6 +18,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read \Opotopo\SellerApi\Api\Model\VeterinaryRecipientDto|null $recipient
  * @property-read string|null $vehicleNumber
  * @property-read string|null $transportStorage
+ * @property-read float|null $extraCost
  * @property-read bool|null $allowCorrection
  * @property-read list<\Opotopo\SellerApi\Api\Model\MovementLineRequestDto> $lines
  */
@@ -48,6 +49,7 @@ final class MovementRequestDto extends \Opotopo\SellerApi\ApiModel
      *     recipient?: \Opotopo\SellerApi\Api\Model\VeterinaryRecipientDto|null,
      *     vehicleNumber?: string|null,
      *     transportStorage?: string|null,
+     *     extraCost?: float|null,
      *     allowCorrection?: bool|null,
      *     lines: list<\Opotopo\SellerApi\Api\Model\MovementLineRequestDto>,
      * }  $data

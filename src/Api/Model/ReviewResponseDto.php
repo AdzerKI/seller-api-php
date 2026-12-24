@@ -9,6 +9,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string|null $targetId
  * @property-read string|null $targetType
  * @property-read string|null $targetName
+ * @property-read string|null $targetOrganizationId
  * @property-read string|null $advertisementId
  * @property-read string|null $advertisementTitle
  * @property-read int|null $advertisementNumber
@@ -33,6 +34,10 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read list<\Opotopo\SellerApi\Api\Model\FileDto>|null $productionPhotos
  * @property-read bool|null $productionPhotosApplicable
  * @property-read \Opotopo\SellerApi\Api\Model\ReviewRevisionDto|null $pendingRevision
+ * @property-read bool|null $editable
+ * @property-read string|null $rejectionType
+ * @property-read string|null $rejectionNote
+ * @property-read string|null $rejectionNoteEn
  */
 final class ReviewResponseDto extends \Opotopo\SellerApi\ApiModel
 {
@@ -53,6 +58,7 @@ final class ReviewResponseDto extends \Opotopo\SellerApi\ApiModel
      *     targetId?: string,
      *     targetType?: string,
      *     targetName?: string,
+     *     targetOrganizationId?: string,
      *     advertisementId?: string,
      *     advertisementTitle?: string,
      *     advertisementNumber?: int,
@@ -77,6 +83,10 @@ final class ReviewResponseDto extends \Opotopo\SellerApi\ApiModel
      *     productionPhotos?: list<\Opotopo\SellerApi\Api\Model\FileDto>,
      *     productionPhotosApplicable?: bool,
      *     pendingRevision?: \Opotopo\SellerApi\Api\Model\ReviewRevisionDto,
+     *     editable?: bool,
+     *     rejectionType?: string,
+     *     rejectionNote?: string,
+     *     rejectionNoteEn?: string,
      * }  $data
      */
     public function __construct(array $data = [])

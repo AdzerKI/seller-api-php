@@ -6,32 +6,6 @@ final class EntityType
 {
     public const USER = 'USER';
 
-    public const USER_PROFILE = 'USER_PROFILE';
-
-    public const USER_SETTINGS = 'USER_SETTINGS';
-
-    public const USER_CONTACT = 'USER_CONTACT';
-
-    public const LIST_VIEW = 'LIST_VIEW';
-
-    public const USER_SESSION = 'USER_SESSION';
-
-    public const USER_CONSENT = 'USER_CONSENT';
-
-    public const ACCOUNT_MERGE_REQUEST = 'ACCOUNT_MERGE_REQUEST';
-
-    public const CONTACT_CHANGE_REQUEST = 'CONTACT_CHANGE_REQUEST';
-
-    public const CONTACT_CHANGE_REVERT = 'CONTACT_CHANGE_REVERT';
-
-    public const API_KEY = 'API_KEY';
-
-    public const SANDBOX = 'SANDBOX';
-
-    public const CLIENT_APP_AUTHORIZATION = 'CLIENT_APP_AUTHORIZATION';
-
-    public const CLIENT_APP_CONNECTION = 'CLIENT_APP_CONNECTION';
-
     public const DEVELOPER_APP = 'DEVELOPER_APP';
 
     public const STAFF_ROLE = 'STAFF_ROLE';
@@ -40,35 +14,13 @@ final class EntityType
 
     public const ORGANIZATION_MEMBER = 'ORGANIZATION_MEMBER';
 
-    public const ORGANIZATION_ROLE = 'ORGANIZATION_ROLE';
-
-    public const ORGANIZATION_MEMBER_REQUEST = 'ORGANIZATION_MEMBER_REQUEST';
-
-    public const ORGANIZATION_MEMBER_INVITATION = 'ORGANIZATION_MEMBER_INVITATION';
-
     public const ORGANIZATION_BRANCH = 'ORGANIZATION_BRANCH';
 
     public const ORGANIZATION_BANK_DETAILS = 'ORGANIZATION_BANK_DETAILS';
 
     public const ORGANIZATION_SIGNATORY = 'ORGANIZATION_SIGNATORY';
 
-    public const ORGANIZATION_SEAL = 'ORGANIZATION_SEAL';
-
-    public const ORGANIZATION_EDO_BOX = 'ORGANIZATION_EDO_BOX';
-
-    public const ORGANIZATION_DOMAIN = 'ORGANIZATION_DOMAIN';
-
     public const ORGANIZATION_CERTIFICATE = 'ORGANIZATION_CERTIFICATE';
-
-    public const ORGANIZATION_DOCUMENT = 'ORGANIZATION_DOCUMENT';
-
-    public const ORGANIZATION_VERIFICATION = 'ORGANIZATION_VERIFICATION';
-
-    public const ORGANIZATION_VERIFICATION_DECISION = 'ORGANIZATION_VERIFICATION_DECISION';
-
-    public const OWNERSHIP_TRANSFER = 'OWNERSHIP_TRANSFER';
-
-    public const REGISTRY_ENTRY = 'REGISTRY_ENTRY';
 
     public const ADVERTISEMENT = 'ADVERTISEMENT';
 
@@ -76,37 +28,21 @@ final class EntityType
 
     public const ADVERTISEMENT_VIDEO = 'ADVERTISEMENT_VIDEO';
 
-    public const ADVERTISEMENT_MEDIA = 'ADVERTISEMENT_MEDIA';
-
-    public const ADVERTISEMENT_DOCUMENT = 'ADVERTISEMENT_DOCUMENT';
-
     public const ADVERTISEMENT_VARIANT = 'ADVERTISEMENT_VARIANT';
 
     public const PACKAGE_VERSION = 'PACKAGE_VERSION';
 
     public const OWNER_ATTRIBUTE_FILE = 'OWNER_ATTRIBUTE_FILE';
 
-    public const PACKAGE_GIT_SOURCE = 'PACKAGE_GIT_SOURCE';
-
-    public const REPOSITORY_TOKEN = 'REPOSITORY_TOKEN';
-
-    public const ADVERTISEMENT_REVISION = 'ADVERTISEMENT_REVISION';
-
     public const ADVERTISEMENT_INSPECTION = 'ADVERTISEMENT_INSPECTION';
-
-    public const ADVERTISEMENT_INSPECTION_MEDIA = 'ADVERTISEMENT_INSPECTION_MEDIA';
 
     public const PARTNER_PROFILE = 'PARTNER_PROFILE';
 
+    public const PARTNER_PROGRAM = 'PARTNER_PROGRAM';
+
+    public const PARTNER_PROGRAM_MATERIAL = 'PARTNER_PROGRAM_MATERIAL';
+
     public const CATEGORY = 'CATEGORY';
-
-    public const CATEGORY_ATTRIBUTE = 'CATEGORY_ATTRIBUTE';
-
-    public const CATEGORY_COMPONENT = 'CATEGORY_COMPONENT';
-
-    public const CATEGORY_VARIANT = 'CATEGORY_VARIANT';
-
-    public const PICTURE_VARIANT = 'PICTURE_VARIANT';
 
     public const SERVICE_TILE = 'SERVICE_TILE';
 
@@ -114,45 +50,17 @@ final class EntityType
 
     public const ATTRIBUTE_VALUE = 'ATTRIBUTE_VALUE';
 
-    public const ATTRIBUTE_VALUE_GROUP = 'ATTRIBUTE_VALUE_GROUP';
-
-    public const PRODUCT_LINE = 'PRODUCT_LINE';
-
     public const MODEL = 'MODEL';
-
-    public const MODEL_CODE = 'MODEL_CODE';
 
     public const MODEL_OFFER = 'MODEL_OFFER';
 
     public const MODEL_PARTS_PROPOSAL = 'MODEL_PARTS_PROPOSAL';
 
-    public const MODEL_PART_LINK = 'MODEL_PART_LINK';
-
     public const MODEL_SOURCE = 'MODEL_SOURCE';
-
-    public const MODEL_SOURCE_MAPPING = 'MODEL_SOURCE_MAPPING';
-
-    public const MODEL_BRAND_LINE = 'MODEL_BRAND_LINE';
-
-    public const MODEL_NAME_RULE = 'MODEL_NAME_RULE';
-
-    public const MODEL_IMPORT_REVIEW = 'MODEL_IMPORT_REVIEW';
-
-    public const BRAND_OWNERSHIP = 'BRAND_OWNERSHIP';
-
-    public const PRODUCT_CLASSIFIER_CODE = 'PRODUCT_CLASSIFIER_CODE';
-
-    public const PLATFORM_PROMOTION = 'PLATFORM_PROMOTION';
 
     public const SELLER_PAGE_TEMPLATE = 'SELLER_PAGE_TEMPLATE';
 
-    public const SELLER_PROMO_CODE = 'SELLER_PROMO_CODE';
-
-    public const SHARED_CART = 'SHARED_CART';
-
     public const BUNDLE = 'BUNDLE';
-
-    public const BUNDLE_ITEM = 'BUNDLE_ITEM';
 
     public const WEBHOOK = 'WEBHOOK';
 
@@ -160,17 +68,9 @@ final class EntityType
 
     public const EXPERT_PICK = 'EXPERT_PICK';
 
-    public const INQUIRY = 'INQUIRY';
-
     public const PROPOSAL = 'PROPOSAL';
 
-    public const RFQ = 'RFQ';
-
     public const RFQ_QUOTE = 'RFQ_QUOTE';
-
-    public const HIRING_RESPONSE = 'HIRING_RESPONSE';
-
-    public const LEASING_LEAD = 'LEASING_LEAD';
 
     public const REVIEW = 'REVIEW';
 
@@ -186,279 +86,87 @@ final class EntityType
 
     public const DISPUTE = 'DISPUTE';
 
-    public const DISPUTE_DECISION = 'DISPUTE_DECISION';
-
     public const APPEAL = 'APPEAL';
 
     public const KB_ARTICLE = 'KB_ARTICLE';
 
-    public const KB_CATEGORY = 'KB_CATEGORY';
-
-    public const KB_TEST = 'KB_TEST';
-
-    public const KB_TEMPLATE = 'KB_TEMPLATE';
-
-    public const KB_ADAPTATION_PLAN = 'KB_ADAPTATION_PLAN';
-
     public const PUBLICATION_COMMENT = 'PUBLICATION_COMMENT';
-
-    public const KB_COMMENT_THREAD = 'KB_COMMENT_THREAD';
-
-    public const COUNTRY = 'COUNTRY';
-
-    public const ADDRESS = 'ADDRESS';
-
-    public const ADMIN_DIVISION = 'ADMIN_DIVISION';
-
-    public const GAR_VERSION = 'GAR_VERSION';
 
     public const PAYMENT = 'PAYMENT';
 
-    public const PLATFORM_INVOICE = 'PLATFORM_INVOICE';
-
     public const SUBSCRIPTION = 'SUBSCRIPTION';
-
-    public const SUBSCRIPTION_PLAN = 'SUBSCRIPTION_PLAN';
-
-    public const REGISTRATION_PROMOTION = 'REGISTRATION_PROMOTION';
-
-    public const REFUND = 'REFUND';
 
     public const FISCAL_RECEIPT = 'FISCAL_RECEIPT';
 
-    public const PAYMENT_METHOD = 'PAYMENT_METHOD';
-
     public const ORDER = 'ORDER';
-
-    public const PURCHASE = 'PURCHASE';
 
     public const FULFILLMENT = 'FULFILLMENT';
 
-    public const DATA_STOCK_ITEM = 'DATA_STOCK_ITEM';
-
-    public const SHIPMENT = 'SHIPMENT';
-
     public const SHIPMENT_CLAIM = 'SHIPMENT_CLAIM';
 
-    public const SHIPMENT_BATCH = 'SHIPMENT_BATCH';
-
-    public const VEHICLE = 'VEHICLE';
-
-    public const VEHICLE_TRIP = 'VEHICLE_TRIP';
-
-    public const DISPATCH_PLAN = 'DISPATCH_PLAN';
-
-    public const VEHICLE_REFUEL = 'VEHICLE_REFUEL';
-
-    public const FLEET_COUNTER_READING = 'FLEET_COUNTER_READING';
-
-    public const MAINTENANCE_PLAN = 'MAINTENANCE_PLAN';
-
-    public const MAINTENANCE_WORK = 'MAINTENANCE_WORK';
-
     public const CHAIN_LINK = 'CHAIN_LINK';
-
-    public const WITHDRAWAL = 'WITHDRAWAL';
 
     public const EXPECTED_INBOUND_PAYMENT = 'EXPECTED_INBOUND_PAYMENT';
 
     public const INBOUND_TRANSFER = 'INBOUND_TRANSFER';
 
-    public const PROMO_CODE = 'PROMO_CODE';
-
-    public const PAID_SERVICE_OFFER = 'PAID_SERVICE_OFFER';
-
-    public const PAID_SERVICE_ORDER = 'PAID_SERVICE_ORDER';
-
-    public const ACHIEVEMENT = 'ACHIEVEMENT';
-
-    public const ACHIEVEMENT_PROGRESS = 'ACHIEVEMENT_PROGRESS';
-
     public const REWARD = 'REWARD';
 
     public const GIFT = 'GIFT';
 
-    public const MODERATION_QUEUE = 'MODERATION_QUEUE';
-
-    public const MODERATION_TEMPLATE = 'MODERATION_TEMPLATE';
-
     public const MODERATION_EXAMPLE = 'MODERATION_EXAMPLE';
-
-    public const BANNED_CONTENT = 'BANNED_CONTENT';
 
     public const INVENTORY_LOCATION = 'INVENTORY_LOCATION';
 
     public const INVENTORY_ITEM = 'INVENTORY_ITEM';
 
-    public const INVENTORY_MOVEMENT = 'INVENTORY_MOVEMENT';
-
-    public const INVENTORY_MOVEMENT_LINE = 'INVENTORY_MOVEMENT_LINE';
-
     public const CATALOG_FEED = 'CATALOG_FEED';
 
     public const SALES_CHANNEL = 'SALES_CHANNEL';
 
-    public const MARKETPLACE_CATEGORY = 'MARKETPLACE_CATEGORY';
-
-    public const INVENTORY_RESERVATION = 'INVENTORY_RESERVATION';
-
-    public const AB_TEST = 'AB_TEST';
-
-    public const USER_SEGMENT = 'USER_SEGMENT';
-
-    public const FUNNEL_DEFINITION = 'FUNNEL_DEFINITION';
-
-    public const METRIC_DEFINITION = 'METRIC_DEFINITION';
-
-    public const BOOKMARK = 'BOOKMARK';
-
     public const BOOKMARK_COLLECTION = 'BOOKMARK_COLLECTION';
 
-    public const COLLECTION_ITEM = 'COLLECTION_ITEM';
-
     public const BLOGGER_PICK = 'BLOGGER_PICK';
-
-    public const SOCIAL_ACCOUNT = 'SOCIAL_ACCOUNT';
 
     public const POST_SOURCE = 'POST_SOURCE';
 
     public const EXTERNAL_PROFILE = 'EXTERNAL_PROFILE';
 
-    public const ENTITY_SUBSCRIPTION = 'ENTITY_SUBSCRIPTION';
-
-    public const SAVED_SEARCH = 'SAVED_SEARCH';
-
     public const FILE = 'FILE';
-
-    public const FILE_VERSION = 'FILE_VERSION';
-
-    public const NOTIFICATION = 'NOTIFICATION';
-
-    public const EMAIL_TEMPLATE = 'EMAIL_TEMPLATE';
-
-    public const OUTREACH_CAMPAIGN = 'OUTREACH_CAMPAIGN';
 
     public const ADVERTISING_CAMPAIGN = 'ADVERTISING_CAMPAIGN';
 
-    public const ADVERTISING_AD_GROUP = 'ADVERTISING_AD_GROUP';
-
-    public const ADVERTISING_KEYWORD = 'ADVERTISING_KEYWORD';
-
-    public const ADVERTISING_NEGATIVE_KEYWORD = 'ADVERTISING_NEGATIVE_KEYWORD';
-
-    public const ADVERTISING_COUNTER = 'ADVERTISING_COUNTER';
-
-    public const ADVERTISING_PRODUCT_BID = 'ADVERTISING_PRODUCT_BID';
-
-    public const ADVERTISING_AUDIENCE = 'ADVERTISING_AUDIENCE';
-
-    public const ADVERTISING_RULE = 'ADVERTISING_RULE';
-
     public const ADVERTISING_ORD_CREATIVE = 'ADVERTISING_ORD_CREATIVE';
 
-    public const OWNER_MAILING = 'OWNER_MAILING';
-
-    public const OWNER_MAILING_CHAIN = 'OWNER_MAILING_CHAIN';
-
-    public const OUTREACH_CONTACT = 'OUTREACH_CONTACT';
-
-    public const OUTREACH_MAILBOX = 'OUTREACH_MAILBOX';
-
-    public const SECURITY_INCIDENT = 'SECURITY_INCIDENT';
-
     public const REPORT = 'REPORT';
-
-    public const REPORT_TEMPLATE = 'REPORT_TEMPLATE';
-
-    public const SCHEDULED_REPORT = 'SCHEDULED_REPORT';
-
-    public const OWNER_ALERT_RULE = 'OWNER_ALERT_RULE';
 
     public const OWNER_REPORT_SCHEDULE = 'OWNER_REPORT_SCHEDULE';
 
     public const IMPORT_JOB = 'IMPORT_JOB';
 
-    public const SYSTEM_CONFIGURATION = 'SYSTEM_CONFIGURATION';
-
-    public const LEGAL_ENTITY = 'LEGAL_ENTITY';
-
-    public const LOOKUP_LIST = 'LOOKUP_LIST';
-
     public const LOOKUP_VALUE = 'LOOKUP_VALUE';
-
-    public const TRANSLATION = 'TRANSLATION';
-
-    public const SEARCH_SYNONYM = 'SEARCH_SYNONYM';
-
-    public const THEME_SCHEME = 'THEME_SCHEME';
 
     public const EXTERNAL_SERVICE = 'EXTERNAL_SERVICE';
 
-    public const RELEASE = 'RELEASE';
-
     public const RELEASE_ENTRY = 'RELEASE_ENTRY';
-
-    public const API_SPECIFICATION = 'API_SPECIFICATION';
 
     public const INTEGRATION_PROVIDER = 'INTEGRATION_PROVIDER';
 
     public const ORGANIZATION_PROJECT = 'ORGANIZATION_PROJECT';
 
-    public const ORGANIZATION_PROJECT_IMAGE = 'ORGANIZATION_PROJECT_IMAGE';
-
     public const ORGANIZATION_BRAND_CAPTION = 'ORGANIZATION_BRAND_CAPTION';
 
     public const COUNTERPARTY = 'COUNTERPARTY';
 
-    public const FINANCE_WALLET = 'FINANCE_WALLET';
-
-    public const FINANCE_CATEGORY = 'FINANCE_CATEGORY';
-
     public const FINANCE_OPERATION = 'FINANCE_OPERATION';
-
-    public const FINANCE_OBLIGATION = 'FINANCE_OBLIGATION';
-
-    public const FINANCE_OBJECT = 'FINANCE_OBJECT';
 
     public const FINANCE_DEBT = 'FINANCE_DEBT';
 
-    public const FINANCE_MATCH_RULE = 'FINANCE_MATCH_RULE';
-
     public const FINANCE_LEASE = 'FINANCE_LEASE';
-
-    public const FINANCE_AGREEMENT = 'FINANCE_AGREEMENT';
 
     public const LEAD = 'LEAD';
 
-    public const LEAD_PIPELINE = 'LEAD_PIPELINE';
-
-    public const LEAD_STAGE = 'LEAD_STAGE';
-
-    public const LEAD_PARTICIPANT_ROLE = 'LEAD_PARTICIPANT_ROLE';
-
-    public const LEAD_CUSTOM_FIELD = 'LEAD_CUSTOM_FIELD';
-
-    public const LEAD_SITE_WIDGET = 'LEAD_SITE_WIDGET';
-
-    public const LEAD_SPECIFICATION_LINE = 'LEAD_SPECIFICATION_LINE';
-
-    public const LEAD_RULE = 'LEAD_RULE';
-
-    public const ASSIGNMENT_QUEUE = 'ASSIGNMENT_QUEUE';
-
-    public const REPLY_TEMPLATE = 'REPLY_TEMPLATE';
-
-    public const TOUCH_SEQUENCE = 'TOUCH_SEQUENCE';
-
-    public const SPECIFICATION_TEMPLATE = 'SPECIFICATION_TEMPLATE';
-
-    public const UTM_REQUEST = 'UTM_REQUEST';
-
-    public const CHANNEL_CONNECTION = 'CHANNEL_CONNECTION';
-
     public const CHANNEL_CALL = 'CHANNEL_CALL';
-
-    public const CHANNEL_DIALOG = 'CHANNEL_DIALOG';
 
     public const B2_B_DOCUMENT = 'B2B_DOCUMENT';
 
@@ -466,109 +174,11 @@ final class EntityType
 
     public const CONTRACT = 'CONTRACT';
 
-    public const DOCUMENT_SIGNATURE_REQUEST = 'DOCUMENT_SIGNATURE_REQUEST';
-
-    public const CONTRACT_TEMPLATE = 'CONTRACT_TEMPLATE';
-
     public const DOCUMENT_FORM = 'DOCUMENT_FORM';
-
-    public const CLOSING_BATCH = 'CLOSING_BATCH';
-
-    public const DRIVE_FOLDER = 'DRIVE_FOLDER';
 
     public const DRIVE_FILE = 'DRIVE_FILE';
 
     public const DRIVE_SHARE_LINK = 'DRIVE_SHARE_LINK';
 
-    public const TASK_PROJECT = 'TASK_PROJECT';
-
-    public const TASK_BOARD_COLUMN = 'TASK_BOARD_COLUMN';
-
-    public const TASK = 'TASK';
-
-    public const TASK_CHECKLIST_ITEM = 'TASK_CHECKLIST_ITEM';
-
-    public const TASK_LABEL = 'TASK_LABEL';
-
-    public const TASK_TEMPLATE = 'TASK_TEMPLATE';
-
-    public const TASK_SPRINT = 'TASK_SPRINT';
-
-    public const CALENDAR_EVENT = 'CALENDAR_EVENT';
-
-    public const TIME_ENTRY = 'TIME_ENTRY';
-
-    public const SHIFT = 'SHIFT';
-
-    public const SHIFT_TYPE = 'SHIFT_TYPE';
-
-    public const SHIFT_PATTERN = 'SHIFT_PATTERN';
-
-    public const SHIFT_ASSIGNMENT = 'SHIFT_ASSIGNMENT';
-
-    public const SHIFT_ABSENCE = 'SHIFT_ABSENCE';
-
-    public const BOOKING_RESOURCE = 'BOOKING_RESOURCE';
-
-    public const BOOKING_EXCEPTION = 'BOOKING_EXCEPTION';
-
-    public const BOOKING = 'BOOKING';
-
-    public const BOOKING_CALENDAR = 'BOOKING_CALENDAR';
-
-    public const BOOKING_PASS = 'BOOKING_PASS';
-
-    public const BOOKING_SITE_WIDGET = 'BOOKING_SITE_WIDGET';
-
-    public const COMPLIANCE_RULE = 'COMPLIANCE_RULE';
-
-    public const COMPLIANCE_ITEM = 'COMPLIANCE_ITEM';
-
-    public const TAX_PARAMETER = 'TAX_PARAMETER';
-
-    public const FIXED_ASSET = 'FIXED_ASSET';
-
     public const EMPLOYEE = 'EMPLOYEE';
-
-    public const EMPLOYEE_LEAVE = 'EMPLOYEE_LEAVE';
-
-    public const EMPLOYEE_SICK_LEAVE = 'EMPLOYEE_SICK_LEAVE';
-
-    public const WORKPLACE = 'WORKPLACE';
-
-    public const CASH_REGISTER = 'CASH_REGISTER';
-
-    public const PATENT = 'PATENT';
-
-    public const CIVIL_CONTRACT = 'CIVIL_CONTRACT';
-
-    public const CIVIL_CONTRACT_ACT = 'CIVIL_CONTRACT_ACT';
-
-    public const PAYROLL_RUN = 'PAYROLL_RUN';
-
-    public const PROCUREMENT_NOTICE = 'PROCUREMENT_NOTICE';
-
-    public const PROCUREMENT_SUBSCRIPTION = 'PROCUREMENT_SUBSCRIPTION';
-
-    public const PROCUREMENT_IMPORT_AREA = 'PROCUREMENT_IMPORT_AREA';
-
-    public const PURCHASE_REQUISITION = 'PURCHASE_REQUISITION';
-
-    public const PROCUREMENT_PURCHASE = 'PROCUREMENT_PURCHASE';
-
-    public const PURCHASE_OFFER = 'PURCHASE_OFFER';
-
-    public const PURCHASE_PRICE_REQUEST = 'PURCHASE_PRICE_REQUEST';
-
-    public const PURCHASE_ORDER = 'PURCHASE_ORDER';
-
-    public const CONTRACT_EXECUTION = 'CONTRACT_EXECUTION';
-
-    public const EXECUTION_STAGE = 'EXECUTION_STAGE';
-
-    public const PURCHASE_BUDGET = 'PURCHASE_BUDGET';
-
-    public const RECURRING_REQUISITION = 'RECURRING_REQUISITION';
-
-    public const PRICE_AGREEMENT = 'PRICE_AGREEMENT';
 }

@@ -66,6 +66,8 @@ final class MeasureUnit
 
     public const HERTZ = 'HERTZ';
 
+    public const KILOHERTZ = 'KILOHERTZ';
+
     public const MEGAHERTZ = 'MEGAHERTZ';
 
     public const GIGAHERTZ = 'GIGAHERTZ';
@@ -88,7 +90,11 @@ final class MeasureUnit
 
     public const AMPERE_HOUR = 'AMPERE_HOUR';
 
+    public const MILLIAMPERE = 'MILLIAMPERE';
+
     public const AMPERE = 'AMPERE';
+
+    public const KILOAMPERE = 'KILOAMPERE';
 
     public const VOLT = 'VOLT';
 
@@ -113,6 +119,12 @@ final class MeasureUnit
     public const TERABYTE = 'TERABYTE';
 
     public const MEGABYTE_PER_SECOND = 'MEGABYTE_PER_SECOND';
+
+    public const GIGABYTE_PER_SECOND = 'GIGABYTE_PER_SECOND';
+
+    public const MEGABIT_PER_SECOND = 'MEGABIT_PER_SECOND';
+
+    public const GIGABIT_PER_SECOND = 'GIGABIT_PER_SECOND';
 
     public const LITER_PER_DAY = 'LITER_PER_DAY';
 
@@ -156,7 +168,13 @@ final class MeasureUnit
 
     public const LINES_PER_INCH = 'LINES_PER_INCH';
 
+    public const MEGAHASH_PER_SECOND = 'MEGAHASH_PER_SECOND';
+
+    public const GIGAHASH_PER_SECOND = 'GIGAHASH_PER_SECOND';
+
     public const TERAHASH_PER_SECOND = 'TERAHASH_PER_SECOND';
+
+    public const PETAHASH_PER_SECOND = 'PETAHASH_PER_SECOND';
 
     public const FRAMES_PER_SECOND = 'FRAMES_PER_SECOND';
 

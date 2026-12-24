@@ -24,5 +24,7 @@ final class LeadRuleFailure
 
     public const SEQUENCE_RUNNING = 'SEQUENCE_RUNNING';
 
+    public const LEAD_CLOSED = 'LEAD_CLOSED';
+
     public const DELIVERY_FAILED = 'DELIVERY_FAILED';
 }

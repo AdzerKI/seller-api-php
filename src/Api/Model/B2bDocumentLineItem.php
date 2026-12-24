@@ -7,6 +7,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read float $quantity
  * @property-read string $unit
  * @property-read float $pricePerUnit
+ * @property-read float|null $grossPricePerUnit
  * @property-read string $vatRate
  * @property-read string|null $advertisementId
  * @property-read string|null $variantId
@@ -31,6 +32,7 @@ final class B2bDocumentLineItem extends \Opotopo\SellerApi\ApiModel
      *     quantity: float,
      *     unit: string,
      *     pricePerUnit: float,
+     *     grossPricePerUnit?: float,
      *     vatRate: string,
      *     advertisementId?: string,
      *     variantId?: string,

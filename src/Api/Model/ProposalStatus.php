@@ -13,4 +13,6 @@ final class ProposalStatus
     public const REJECTED = 'REJECTED';
 
     public const EXPIRED = 'EXPIRED';
+
+    public const WITHDRAWN = 'WITHDRAWN';
 }

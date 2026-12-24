@@ -16,6 +16,10 @@ final class AttributeSemanticRole
 
     public const OPERATING_HOURS = 'OPERATING_HOURS';
 
+    public const MILEAGE = 'MILEAGE';
+
+    public const VIN = 'VIN';
+
     public const ORIGIN_COUNTRY = 'ORIGIN_COUNTRY';
 
     public const KIND = 'KIND';

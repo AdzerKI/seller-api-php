@@ -44,6 +44,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read float|null $amount
  * @property-read float|null $goodsAmount
  * @property-read float|null $costAmount
+ * @property-read float|null $extraCost
  * @property-read \DateTimeImmutable $createdAt
  */
 final class MovementResponseDto extends \Opotopo\SellerApi\ApiModel
@@ -106,6 +107,7 @@ final class MovementResponseDto extends \Opotopo\SellerApi\ApiModel
      *     amount?: float,
      *     goodsAmount?: float,
      *     costAmount?: float,
+     *     extraCost?: float,
      *     createdAt: string,
      * }  $data
      */

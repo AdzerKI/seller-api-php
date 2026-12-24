@@ -25,4 +25,8 @@ final class FulfillmentAction
     public const CANCEL = 'CANCEL';
 
     public const _RETURN = 'RETURN';
+
+    public const CLAIM_RETURN = 'CLAIM_RETURN';
+
+    public const OPEN_DISPUTE = 'OPEN_DISPUTE';
 }

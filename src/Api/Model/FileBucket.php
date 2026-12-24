@@ -62,6 +62,8 @@ final class FileBucket
 
     public const REVIEW = 'REVIEW';
 
+    public const RETURN_PHOTOS = 'RETURN_PHOTOS';
+
     public const RELEASE_MEDIA = 'RELEASE_MEDIA';
 
     public const SERVICE_LOGOS = 'SERVICE_LOGOS';
@@ -85,6 +87,8 @@ final class FileBucket
     public const DRIVE = 'DRIVE';
 
     public const WORK_FILES = 'WORK_FILES';
+
+    public const PARTNER_MATERIALS = 'PARTNER_MATERIALS';
 
     public const MODERATION_EXAMPLES = 'MODERATION_EXAMPLES';
 

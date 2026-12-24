@@ -325,7 +325,7 @@ final class Synchronizer
         $state = $known[$item->key] ?? null;
         $this->save($catalog, $known, new ItemState(
             $item->key,
-            $item->sku,
+            (string) preg_replace('/^(.{'.ItemStore::SKU_LENGTH.'}).+$/us', '$1', $item->sku),
             $state?->advertisementId,
             $state?->fingerprint,
             $failure->error,

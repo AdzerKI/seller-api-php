@@ -53,11 +53,13 @@ final class InventoryApi
      */
     public function inventoryCreatePosition(
         \Opotopo\SellerApi\Api\Model\PositionRequestDto $request,
+        ?string $idempotencyKey = null,
     ): \Opotopo\SellerApi\Api\Model\PositionResponseDto {
         return new \Opotopo\SellerApi\Api\Model\PositionResponseDto($this->client->json(
             'POST',
             self::INVENTORY_CREATE_POSITION,
             body: $request,
+            idempotencyKey: $idempotencyKey ?? SellerApiClient::idempotencyKey(),
         ));
     }
 

@@ -294,8 +294,11 @@ final class ItemBuilder
             return JsonNumber::of($value);
         }
         $text = (string) $value;
+        if (! in_array($field, self::NUMERIC_FIELDS, true)) {
+            return $text;
+        }
 
-        return in_array($field, self::NUMERIC_FIELDS, true) ? JsonNumber::of($text) ?? $text : $text;
+        return $text === '' ? null : JsonNumber::of($text) ?? $text;
     }
 
     private static function text(mixed $value): ?string

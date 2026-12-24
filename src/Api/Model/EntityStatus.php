@@ -4,8 +4,6 @@ namespace Opotopo\SellerApi\Api\Model;
 
 final class EntityStatus
 {
-    public const ACCEPTED = 'ACCEPTED';
-
     public const ACTIVE = 'ACTIVE';
 
     public const BLOCKED = 'BLOCKED';
@@ -15,8 +13,6 @@ final class EntityStatus
     public const DELETED = 'DELETED';
 
     public const PENDING = 'PENDING';
-
-    public const PENDING_VERIFICATION = 'PENDING_VERIFICATION';
 
     public const PENDING_MODERATION = 'PENDING_MODERATION';
 
@@ -28,9 +24,5 @@ final class EntityStatus
 
     public const CLOSED = 'CLOSED';
 
-    public const EXPIRED = 'EXPIRED';
-
     public const DONE = 'DONE';
-
-    public const FAILED = 'FAILED';
 }
