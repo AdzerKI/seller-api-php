@@ -18,6 +18,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string|null $priceUnit
  * @property-read string|null $unit Единица цены без priceUnit: код ОКЕИ, название либо сокращение
  * @property-read float|null $quantity
+ * @property-read \DateTimeImmutable|null $quantityAt Момент, на который прочитан остаток позиции и её вариантов, без него — приём запроса: продажи платформы до момента в остатке учтены, после — вычитаются
  * @property-read array<string, string>|null $attributes
  * @property-read list<string>|null $imageFileIds
  * @property-read list<string>|null $imageUrls
@@ -33,6 +34,7 @@ namespace Opotopo\SellerApi\Api\Model;
 final class SellerCatalogItemDto extends \Opotopo\SellerApi\ApiModel
 {
     protected const TYPES = [
+        'quantityAt' => \DateTimeImmutable::class,
         'model3dOrientation' => \Opotopo\SellerApi\Api\Model\Model3dOrientationDto::class,
         'parcel' => \Opotopo\SellerApi\Api\Model\ParcelDto::class,
         'variants' => [\Opotopo\SellerApi\Api\Model\SellerCatalogVariantDto::class],
@@ -57,6 +59,7 @@ final class SellerCatalogItemDto extends \Opotopo\SellerApi\ApiModel
      *     priceUnit?: string,
      *     unit?: string,
      *     quantity?: float,
+     *     quantityAt?: string,
      *     attributes?: array<string, string>,
      *     imageFileIds?: list<string>,
      *     imageUrls?: list<string>,

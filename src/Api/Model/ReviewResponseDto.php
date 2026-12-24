@@ -26,6 +26,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string|null $status
  * @property-read string|null $response
  * @property-read \DateTimeImmutable|null $respondedAt
+ * @property-read bool|null $respondable
  * @property-read int|null $helpfulCount
  * @property-read bool|null $markedHelpful
  * @property-read bool|null $counted
@@ -75,6 +76,7 @@ final class ReviewResponseDto extends \Opotopo\SellerApi\ApiModel
      *     status?: string,
      *     response?: string,
      *     respondedAt?: string,
+     *     respondable?: bool,
      *     helpfulCount?: int,
      *     markedHelpful?: bool,
      *     counted?: bool,

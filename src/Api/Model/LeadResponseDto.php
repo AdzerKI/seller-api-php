@@ -4,7 +4,7 @@ namespace Opotopo\SellerApi\Api\Model;
 
 /**
  * @property-read string $id
- * @property-read string $organizationId
+ * @property-read string|null $organizationId
  * @property-read string $number
  * @property-read string $source
  * @property-read string|null $sourceEntityId
@@ -26,7 +26,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string|null $contactPhone
  * @property-read string|null $contactEmail
  * @property-read string|null $chatId
- * @property-read int $messageCount
+ * @property-read int|null $messageCount
  * @property-read float|null $amount
  * @property-read string $state
  * @property-read string|null $outcome
@@ -80,7 +80,7 @@ final class LeadResponseDto extends \Opotopo\SellerApi\ApiModel
     /**
      * @param  array{
      *     id: string,
-     *     organizationId: string,
+     *     organizationId?: string,
      *     number: string,
      *     source: string,
      *     sourceEntityId?: string,
@@ -102,7 +102,7 @@ final class LeadResponseDto extends \Opotopo\SellerApi\ApiModel
      *     contactPhone?: string,
      *     contactEmail?: string,
      *     chatId?: string,
-     *     messageCount: int,
+     *     messageCount?: int,
      *     amount?: float,
      *     state: string,
      *     outcome?: string,

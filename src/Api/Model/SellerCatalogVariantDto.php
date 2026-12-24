@@ -6,6 +6,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string $name
  * @property-read float|null $price
  * @property-read string|null $priceUnit
+ * @property-read float|null $quantity Остаток варианта на момент quantityAt позиции, без него у всех вариантов продаётся остаток позиции
  * @property-read array<string, string>|null $attributes
  * @property-read bool|null $includes3dModel
  * @property-read list<string>|null $fileUrls
@@ -24,6 +25,7 @@ final class SellerCatalogVariantDto extends \Opotopo\SellerApi\ApiModel
      *     name: string,
      *     price?: float,
      *     priceUnit?: string,
+     *     quantity?: float,
      *     attributes?: array<string, string>,
      *     includes3dModel?: bool,
      *     fileUrls?: list<string>,

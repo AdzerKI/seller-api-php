@@ -76,7 +76,8 @@ final class Synchronizer
 
     private function catalog(string $name, CatalogSource $catalog, iterable $records, ?array $keys, bool $full, SyncReport $report): void
     {
-        $known = $this->store->load($name);
+        $registered = $this->store->load($name);
+        $known = $registered;
         $mapping = $catalog->mapping();
         $seen = [];
         $pending = [];
@@ -105,16 +106,30 @@ final class Synchronizer
             $this->send($name, $pending, $known, $report, true);
         }
         $gone = array_diff_key($keys === null ? $known : array_intersect_key($known, array_flip($keys)), $seen);
-        if ($gone === []) {
-            return;
+        $this->release($name, $registered, array_diff_key($known, $gone), $gone, $report);
+    }
+
+    // OTO-CLI-0009, OTO-CLI-0175
+    private function release(string $catalog, array $registered, array $kept, array $gone, SyncReport $report): void
+    {
+        $moved = array_filter($kept, static fn (ItemState $state) => self::moved($registered[$state->key] ?? null, $state->advertisementId));
+        $held = array_filter(array_column($kept, 'advertisementId'));
+        $released = array_filter(array_column(array_intersect_key($registered, $moved) + $gone, 'advertisementId'));
+        foreach (array_diff(array_unique($released), $held) as $advertisementId) {
+            $this->archive($advertisementId);
         }
-        foreach ($gone as $state) {
-            if ($state->advertisementId !== null) {
-                $this->archive($state->advertisementId);
-            }
+        foreach ($moved as $state) {
+            $this->store->save($catalog, $state);
         }
-        $this->store->delete($name, array_values(array_map(fn (ItemState $state) => $state->key, $gone)));
-        $report->archived += count($gone);
+        if ($gone !== []) {
+            $this->store->delete($catalog, array_column($gone, 'key'));
+            $report->archived += count(array_filter($gone, static fn (ItemState $state) => ! in_array($state->advertisementId, $held, true)));
+        }
+    }
+
+    private static function moved(?ItemState $previous, ?string $advertisementId): bool
+    {
+        return $previous?->advertisementId !== null && $advertisementId !== null && $previous->advertisementId !== $advertisementId;
     }
 
     private function send(string $catalog, array $items, array &$known, SyncReport $report, bool $reupload): void
@@ -294,12 +309,9 @@ final class Synchronizer
     {
         $state = $known[$item->key] ?? null;
         $advertisementId = $result['advertisementId'] ?? null;
-        if ($advertisementId !== null && $state?->advertisementId !== null && $state->advertisementId !== $advertisementId) {
-            $this->archive($state->advertisementId);
-        }
         $error = $result['error'] ?? null;
         $details = $error === null ? null : ($result['errorDetails'] ?? null);
-        $this->save($catalog, $known, new ItemState(
+        $current = new ItemState(
             $item->key,
             $item->sku,
             $advertisementId ?? $state?->advertisementId,
@@ -307,9 +319,21 @@ final class Synchronizer
             $error,
             $details,
             $error === null ? new DateTimeImmutable : $state?->syncedAt,
-        ));
+        );
+        // OTO-CLI-0175
+        if (self::moved($state, $advertisementId)) {
+            $known[$item->key] = $current;
+        } else {
+            $this->save($catalog, $known, $current);
+        }
         if (isset($result['packageGitSource'])) {
             $report->gitSource($catalog, $item->sku, $result['packageGitSource']);
+        }
+        if (isset($result['unknownAttributes'])) {
+            $report->unknown($catalog, $item->sku, $result['unknownAttributes']);
+        }
+        if (isset($result['unknownBrand'])) {
+            $report->unknownBrand($catalog, $item->sku, $result['unknownBrand']);
         }
         if ($error !== null) {
             $report->fail($catalog, $item->sku, $error, $details);

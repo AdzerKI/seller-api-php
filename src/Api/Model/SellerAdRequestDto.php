@@ -6,6 +6,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string $title
  * @property-read string|null $description
  * @property-read float|null $price
+ * @property-read string|null $priceUnit
  * @property-read string $categoryId
  * @property-read string $offerType
  */
@@ -19,6 +20,7 @@ final class SellerAdRequestDto extends \Opotopo\SellerApi\ApiModel
      *     title: string,
      *     description?: string|null,
      *     price?: float|null,
+     *     priceUnit?: string|null,
      *     categoryId: string,
      *     offerType: string,
      * }  $data

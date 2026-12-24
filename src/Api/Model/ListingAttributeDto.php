@@ -20,11 +20,13 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string|null $semanticRole
  * @property-read list<\Opotopo\SellerApi\Api\Model\ListingValueHintDto>|null $valueHints
  * @property-read string|null $attributeType
+ * @property-read \Opotopo\SellerApi\Api\Model\ListingAttributePairDto|null $pair
  */
 final class ListingAttributeDto extends \Opotopo\SellerApi\ApiModel
 {
     protected const TYPES = [
         'valueHints' => [\Opotopo\SellerApi\Api\Model\ListingValueHintDto::class],
+        'pair' => \Opotopo\SellerApi\Api\Model\ListingAttributePairDto::class,
     ];
 
     /**
@@ -46,6 +48,7 @@ final class ListingAttributeDto extends \Opotopo\SellerApi\ApiModel
      *     semanticRole?: string,
      *     valueHints?: list<\Opotopo\SellerApi\Api\Model\ListingValueHintDto>,
      *     attributeType?: string,
+     *     pair?: \Opotopo\SellerApi\Api\Model\ListingAttributePairDto,
      * }  $data
      */
     public function __construct(array $data = [])

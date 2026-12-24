@@ -6,6 +6,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read float $balance
  * @property-read float $money
  * @property-read array<string, float> $sources
+ * @property-read float $awaiting
  * @property-read string $currency
  */
 final class WalletBalanceResponseDto extends \Opotopo\SellerApi\ApiModel
@@ -18,6 +19,7 @@ final class WalletBalanceResponseDto extends \Opotopo\SellerApi\ApiModel
      *     balance: float,
      *     money: float,
      *     sources: array<string, float>,
+     *     awaiting: float,
      *     currency: string,
      * }  $data
      */

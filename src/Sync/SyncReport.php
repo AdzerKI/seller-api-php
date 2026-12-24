@@ -16,6 +16,10 @@ final class SyncReport
 
     public array $gitSources = [];
 
+    public array $unknownAttributes = [];
+
+    public array $unknownBrands = [];
+
     public function fail(string $catalog, string $sku, string $error, ?array $details): void
     {
         $this->failures[] = [
@@ -32,6 +36,27 @@ final class SyncReport
             'catalog' => $catalog,
             'sku' => $sku,
             'source' => $source,
+        ];
+    }
+
+    /**
+     * @param  list<string>  $attributes
+     */
+    public function unknown(string $catalog, string $sku, array $attributes): void
+    {
+        $this->unknownAttributes[] = [
+            'catalog' => $catalog,
+            'sku' => $sku,
+            'attributes' => $attributes,
+        ];
+    }
+
+    public function unknownBrand(string $catalog, string $sku, string $brand): void
+    {
+        $this->unknownBrands[] = [
+            'catalog' => $catalog,
+            'sku' => $sku,
+            'brand' => $brand,
         ];
     }
 }

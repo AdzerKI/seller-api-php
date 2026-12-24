@@ -24,6 +24,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read bool $pinned
  * @property-read bool $pinnable
  * @property-read bool $removable
+ * @property-read bool $notifiable
  */
 final class ChatResponseDto extends \Opotopo\SellerApi\ApiModel
 {
@@ -58,6 +59,7 @@ final class ChatResponseDto extends \Opotopo\SellerApi\ApiModel
      *     pinned: bool,
      *     pinnable: bool,
      *     removable: bool,
+     *     notifiable: bool,
      * }  $data
      */
     public function __construct(array $data = [])

@@ -3,6 +3,9 @@
 namespace Opotopo\SellerApi\Catalog;
 
 use BackedEnum;
+use DateTimeImmutable;
+use DateTimeInterface;
+use DateTimeZone;
 use InvalidArgumentException;
 use Opotopo\SellerApi\Files\FileSource;
 use Opotopo\SellerApi\JsonNumber;
@@ -15,6 +18,10 @@ final class ItemBuilder
     private const URL_SCHEMES = ['http://', 'https://'];
 
     private const NUMERIC_FIELDS = ['price', 'quantity', 'updateMonths'];
+
+    private const QUANTITY_AT = 'quantityAt';
+
+    private const MOMENT_FORMAT = 'Y-m-d\TH:i:s.u\Z';
 
     private const ORIENTATION_AXES = ['rollDeg', 'pitchDeg', 'yawDeg'];
 
@@ -30,6 +37,7 @@ final class ItemBuilder
 
     public function build(ItemRecord $record, array $mapping): Item
     {
+        $read = new DateTimeImmutable;
         $key = $record->key();
         $payload = [];
         foreach ($mapping['fields'] ?? [] as $field => $path) {
@@ -41,14 +49,20 @@ final class ItemBuilder
         $sku = (string) ($payload['sku'] ?? '');
 
         try {
-            return self::item($record, $mapping, $key, $sku, $payload);
+            return self::item($record, $mapping, $key, $sku, $payload, $read);
         } catch (ItemFailure $failure) {
             return Item::failed($key, $sku, $failure);
         }
     }
 
-    private static function item(ItemRecord $record, array $mapping, string $key, string $sku, array $payload): Item
-    {
+    private static function item(
+        ItemRecord $record,
+        array $mapping,
+        string $key,
+        string $sku,
+        array $payload,
+        DateTimeInterface $read,
+    ): Item {
         $categoryId = self::text(self::value($record, $mapping['category'] ?? null));
         if ($categoryId !== null) {
             $payload['categoryId'] = $categoryId;
@@ -58,13 +72,7 @@ final class ItemBuilder
             $payload['shopCategoryPath'] = $shopCategoryPath;
         }
 
-        $attributes = [];
-        foreach (self::attributes($record, $mapping['attributes'] ?? []) as $name => $value) {
-            $value = self::text($value);
-            if ($value !== null) {
-                $attributes[(string) $name] = $value;
-            }
-        }
+        $attributes = self::texts(self::attributes($record, $mapping['attributes'] ?? []));
         if ($attributes !== []) {
             $payload['attributes'] = $attributes;
         }
@@ -72,7 +80,7 @@ final class ItemBuilder
         $variants = [];
         $variantFiles = [];
         $variantImages = [];
-        foreach (self::variants($record, $mapping['variants'] ?? []) as [$source, $variant, $name, $includes3dModel]) {
+        foreach (self::variants($record, $mapping['variants'] ?? []) as [$source, $variant, $name, $values, $includes3dModel]) {
             $price = self::field('price', self::value($source, $variant['price'] ?? null));
             if ($price === null || $name === null) {
                 continue;
@@ -83,6 +91,8 @@ final class ItemBuilder
             $variants[] = array_filter([
                 'name' => $name,
                 'price' => $price,
+                'quantity' => self::field('quantity', self::value($source, $variant['quantity'] ?? null)),
+                'attributes' => self::texts($values) ?: null,
                 'includes3dModel' => $includes3dModel,
                 'fileUrls' => $fileUrls ?: null,
                 'updateMonths' => self::field('updateMonths', self::value($source, $variant['update_months'] ?? null)),
@@ -141,7 +151,7 @@ final class ItemBuilder
         if ($repositoryUrl !== null) {
             $payload['packageGitSource'] = ['repositoryUrl' => $repositoryUrl];
         }
-        if ($variants !== []) {
+        if (isset($mapping['variants'])) {
             $payload['variants'] = $variants;
         }
 
@@ -152,7 +162,7 @@ final class ItemBuilder
             }
         }
         $inputs = [
-            $payload,
+            array_diff_key($payload, [self::QUANTITY_AT => true]),
             array_map(self::fileFingerprint(...), $imageFiles),
             $second instanceof FileSource ? $second->source() : null,
             array_map(fn (array $group) => array_map(self::fileFingerprint(...), $group), $variantFiles),
@@ -161,6 +171,12 @@ final class ItemBuilder
             $inputs[] = array_map(fn (?FileSource $image) => $image?->source(), $variantImages);
         }
         $fingerprint = hash(self::HASH, json_encode($inputs, JSON_THROW_ON_ERROR));
+        // OTO-CLI-0172
+        if (isset($payload['quantity']) || array_column($variants, 'quantity') !== []) {
+            $payload[self::QUANTITY_AT] ??= self::moment($read);
+        } else {
+            unset($payload[self::QUANTITY_AT]);
+        }
 
         return new Item(
             $key,
@@ -190,13 +206,35 @@ final class ItemBuilder
     }
 
     /**
-     * @return iterable<array{ItemRecord, array, ?string, bool}>
+     * @return array<string, string>
+     */
+    private static function texts(iterable $values): array
+    {
+        $texts = [];
+        foreach ($values as $name => $value) {
+            $text = self::text($value);
+            if ($text !== null) {
+                $texts[(string) $name] = $text;
+            }
+        }
+
+        return $texts;
+    }
+
+    /**
+     * @return iterable<array{ItemRecord, array, ?string, iterable, bool}>
      */
     private static function variants(ItemRecord $record, array $mapping): iterable
     {
         if (! isset($mapping[self::EACH])) {
             foreach ($mapping as $variant) {
-                yield [$record, $variant, (string) $variant['name'], (bool) ($variant['includes_3d_model'] ?? false)];
+                yield [
+                    $record,
+                    $variant,
+                    (string) $variant['name'],
+                    $variant['attributes'] ?? [],
+                    (bool) ($variant['includes_3d_model'] ?? false),
+                ];
             }
 
             return;
@@ -209,6 +247,7 @@ final class ItemBuilder
                 $element,
                 $mapping,
                 self::text(self::value($element, $mapping['name'] ?? null)),
+                self::attributes($element, $mapping['attributes'] ?? []),
                 (bool) self::value($element, $mapping['includes_3d_model'] ?? null),
             ];
         }
@@ -293,12 +332,22 @@ final class ItemBuilder
         if (is_float($value)) {
             return JsonNumber::of($value);
         }
+        if ($value instanceof DateTimeInterface) {
+            return self::moment($value);
+        }
         $text = (string) $value;
         if (! in_array($field, self::NUMERIC_FIELDS, true)) {
             return $text;
         }
 
         return $text === '' ? null : JsonNumber::of($text) ?? $text;
+    }
+
+    private static function moment(DateTimeInterface $value): string
+    {
+        return DateTimeImmutable::createFromInterface($value)
+            ->setTimezone(new DateTimeZone('UTC'))
+            ->format(self::MOMENT_FORMAT);
     }
 
     private static function text(mixed $value): ?string
