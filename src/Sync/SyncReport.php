@@ -20,6 +20,8 @@ final class SyncReport
 
     public array $unknownBrands = [];
 
+    public array $unsupportedModels = [];
+
     public function fail(string $catalog, string $sku, string $error, ?array $details): void
     {
         $this->failures[] = [
@@ -57,6 +59,15 @@ final class SyncReport
             'catalog' => $catalog,
             'sku' => $sku,
             'brand' => $brand,
+        ];
+    }
+
+    public function unsupportedModel(string $catalog, string $sku, string $url): void
+    {
+        $this->unsupportedModels[] = [
+            'catalog' => $catalog,
+            'sku' => $sku,
+            'url' => $url,
         ];
     }
 }

@@ -18,6 +18,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string|null $priceUnit
  * @property-read string|null $unit Единица цены без priceUnit: код ОКЕИ, название либо сокращение
  * @property-read float|null $quantity
+ * @property-read bool|null $stockTracked false — товар без учёта остатка: в наличии до снятия, quantity не читается; присланное позже quantity возвращает учёт
  * @property-read \DateTimeImmutable|null $quantityAt Момент, на который прочитан остаток позиции и её вариантов, без него — приём запроса: продажи платформы до момента в остатке учтены, после — вычитаются
  * @property-read array<string, string>|null $attributes
  * @property-read list<string>|null $imageFileIds
@@ -59,6 +60,7 @@ final class SellerCatalogItemDto extends \Opotopo\SellerApi\ApiModel
      *     priceUnit?: string,
      *     unit?: string,
      *     quantity?: float,
+     *     stockTracked?: bool,
      *     quantityAt?: string,
      *     attributes?: array<string, string>,
      *     imageFileIds?: list<string>,

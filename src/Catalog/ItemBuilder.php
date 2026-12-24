@@ -21,6 +21,8 @@ final class ItemBuilder
 
     private const QUANTITY_AT = 'quantityAt';
 
+    private const STOCK_TRACKED = 'stockTracked';
+
     private const MOMENT_FORMAT = 'Y-m-d\TH:i:s.u\Z';
 
     private const ORIENTATION_AXES = ['rollDeg', 'pitchDeg', 'yawDeg'];
@@ -92,6 +94,7 @@ final class ItemBuilder
                 'name' => $name,
                 'price' => $price,
                 'quantity' => self::field('quantity', self::value($source, $variant['quantity'] ?? null)),
+                self::STOCK_TRACKED => self::field(self::STOCK_TRACKED, self::value($source, $variant['stock_tracked'] ?? null)),
                 'attributes' => self::texts($values) ?: null,
                 'includes3dModel' => $includes3dModel,
                 'fileUrls' => $fileUrls ?: null,
@@ -172,7 +175,8 @@ final class ItemBuilder
         }
         $fingerprint = hash(self::HASH, json_encode($inputs, JSON_THROW_ON_ERROR));
         // OTO-CLI-0172
-        if (isset($payload['quantity']) || array_column($variants, 'quantity') !== []) {
+        $stock = array_filter([$payload, ...$variants], fn (array $holder) => isset($holder['quantity']) || isset($holder[self::STOCK_TRACKED]));
+        if ($stock !== []) {
             $payload[self::QUANTITY_AT] ??= self::moment($read);
         } else {
             unset($payload[self::QUANTITY_AT]);

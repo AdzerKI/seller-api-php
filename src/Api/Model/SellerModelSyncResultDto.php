@@ -6,7 +6,8 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string|null $modelNodeId
  * @property-read bool $created
  * @property-read string|null $error
- * @property-read array<string, mixed>|null $errorDetails
+ * @property-read string|null $errorText Причина отказа языком запроса
+ * @property-read array<string, mixed>|null $errorDetails Поля отказа: что именно не приняла площадка
  */
 final class SellerModelSyncResultDto extends \Opotopo\SellerApi\ApiModel
 {
@@ -18,6 +19,7 @@ final class SellerModelSyncResultDto extends \Opotopo\SellerApi\ApiModel
      *     modelNodeId?: string,
      *     created: bool,
      *     error?: string,
+     *     errorText?: string,
      *     errorDetails?: array<string, mixed>,
      * }  $data
      */

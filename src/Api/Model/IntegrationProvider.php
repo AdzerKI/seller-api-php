@@ -98,6 +98,8 @@ final class IntegrationProvider
 
     public const WEB_PUSH = 'WEB_PUSH';
 
+    public const RUSTORE_PUSH = 'RUSTORE_PUSH';
+
     public const CBR = 'CBR';
 
     public const INDEXNOW = 'INDEXNOW';

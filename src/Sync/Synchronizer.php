@@ -335,6 +335,9 @@ final class Synchronizer
         if (isset($result['unknownBrand'])) {
             $report->unknownBrand($catalog, $item->sku, $result['unknownBrand']);
         }
+        if (isset($result['unsupportedModel3dUrl'])) {
+            $report->unsupportedModel($catalog, $item->sku, $result['unsupportedModel3dUrl']);
+        }
         if ($error !== null) {
             $report->fail($catalog, $item->sku, $error, $details);
         } elseif ($result['created'] ?? false) {

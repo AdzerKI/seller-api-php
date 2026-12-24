@@ -7,6 +7,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string|null $advertisementId
  * @property-read string|null $variantId
  * @property-read string|null $error
+ * @property-read string|null $errorText Причина отказа языком запроса
  * @property-read array<string, mixed>|null $errorDetails Поля отказа: что именно не приняла площадка
  */
 final class SellerPriceResultDto extends \Opotopo\SellerApi\ApiModel
@@ -20,6 +21,7 @@ final class SellerPriceResultDto extends \Opotopo\SellerApi\ApiModel
      *     advertisementId?: string,
      *     variantId?: string,
      *     error?: string,
+     *     errorText?: string,
      *     errorDetails?: array<string, mixed>,
      * }  $data
      */
