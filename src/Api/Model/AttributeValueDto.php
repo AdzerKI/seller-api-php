@@ -12,6 +12,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string $rank
  * @property-read string|null $parentValueKey
  * @property-read \Opotopo\SellerApi\Api\Model\AttributeValueGroupDto|null $group
+ * @property-read string|null $itemCondition
  */
 final class AttributeValueDto extends \Opotopo\SellerApi\ApiModel
 {
@@ -30,6 +31,7 @@ final class AttributeValueDto extends \Opotopo\SellerApi\ApiModel
      *     rank: string,
      *     parentValueKey?: string,
      *     group?: \Opotopo\SellerApi\Api\Model\AttributeValueGroupDto,
+     *     itemCondition?: string,
      * }  $data
      */
     public function __construct(array $data = [])

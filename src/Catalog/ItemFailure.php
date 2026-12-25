@@ -3,6 +3,7 @@
 namespace Opotopo\SellerApi\Catalog;
 
 use Opotopo\SellerApi\ApiException;
+use Opotopo\SellerApi\Problem;
 use RuntimeException;
 
 final class ItemFailure extends RuntimeException
@@ -18,6 +19,7 @@ final class ItemFailure extends RuntimeException
     public function __construct(
         public readonly string $error,
         public readonly array $details = [],
+        public readonly ?string $text = null,
     ) {
         parent::__construct($error);
     }
@@ -29,6 +31,7 @@ final class ItemFailure extends RuntimeException
         return new self(
             (string) ($problem['title'] ?? $failure->status()),
             array_merge($problem['errors'] ?? [], $problem['details'] ?? [], $details),
+            Problem::message($failure, $details),
         );
     }
 }

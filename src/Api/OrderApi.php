@@ -26,8 +26,6 @@ final class OrderApi
 
     public const LICENSE_KEY_VERIFY = '/rest/v1/order/public/license-keys/verify';
 
-    public const PROMOTION_ADD_SELLER_BUNDLE_ITEM = '/rest/v1/order/seller/bundles/{id}/items';
-
     public const PROMOTION_ARCHIVE_SELLER_BUNDLE = '/rest/v1/order/seller/bundles/{id}/archive';
 
     public const PROMOTION_CREATE_SELLER_BUNDLE = '/rest/v1/order/seller/bundles';
@@ -37,8 +35,6 @@ final class OrderApi
     public const PROMOTION_DELETE_CART_RULE = '/rest/v1/order/seller/discounts/cart';
 
     public const PROMOTION_DELETE_SELLER_BUNDLE = '/rest/v1/order/seller/bundles/{id}';
-
-    public const PROMOTION_DELETE_SELLER_BUNDLE_ITEM = '/rest/v1/order/seller/bundles/{id}/items/{advertisementId}';
 
     public const PROMOTION_DELETE_SELLER_PROMO_CODE = '/rest/v1/order/seller/promo-codes/{id}';
 
@@ -287,29 +283,6 @@ final class OrderApi
     }
 
     /**
-     * Добавить объявление в неопубликованный комплект
-     *
-     * @param  string  $id
-     * @param  \Opotopo\SellerApi\Api\Model\AddBundleItemRequestDto  $request
-     *
-     * @throws \Opotopo\SellerApi\ApiException
-     * @throws \Psr\Http\Client\ClientExceptionInterface
-     */
-    public function promotionAddSellerBundleItem(
-        string $id,
-        \Opotopo\SellerApi\Api\Model\AddBundleItemRequestDto $request,
-        ?string $idempotencyKey = null,
-    ): \Opotopo\SellerApi\Api\Model\BundleDetailResponseDto {
-        return new \Opotopo\SellerApi\Api\Model\BundleDetailResponseDto($this->client->json(
-            'POST',
-            self::PROMOTION_ADD_SELLER_BUNDLE_ITEM,
-            path: ['id' => $id],
-            body: $request,
-            idempotencyKey: $idempotencyKey ?? SellerApiClient::idempotencyKey(),
-        ));
-    }
-
-    /**
      * Убрать комплект в архив
      *
      * @param  string  $id
@@ -330,15 +303,15 @@ final class OrderApi
     }
 
     /**
-     * Завести комплект черновиком
+     * Завести комплект; продаётся сразу после проверки названия и описания
      *
-     * @param  \Opotopo\SellerApi\Api\Model\CreateBundleRequestDto  $request
+     * @param  \Opotopo\SellerApi\Api\Model\BundleRequestDto  $request
      *
      * @throws \Opotopo\SellerApi\ApiException
      * @throws \Psr\Http\Client\ClientExceptionInterface
      */
     public function promotionCreateSellerBundle(
-        \Opotopo\SellerApi\Api\Model\CreateBundleRequestDto $request,
+        \Opotopo\SellerApi\Api\Model\BundleRequestDto $request,
         ?string $idempotencyKey = null,
     ): \Opotopo\SellerApi\Api\Model\BundleDetailResponseDto {
         return new \Opotopo\SellerApi\Api\Model\BundleDetailResponseDto($this->client->json(
@@ -399,26 +372,6 @@ final class OrderApi
             'DELETE',
             self::PROMOTION_DELETE_SELLER_BUNDLE,
             path: ['id' => $id],
-        );
-    }
-
-    /**
-     * Убрать объявление из неопубликованного комплекта
-     *
-     * @param  string  $id
-     * @param  string  $advertisementId
-     *
-     * @throws \Opotopo\SellerApi\ApiException
-     * @throws \Psr\Http\Client\ClientExceptionInterface
-     */
-    public function promotionDeleteSellerBundleItem(
-        string $id,
-        string $advertisementId,
-    ): void {
-        $this->client->json(
-            'DELETE',
-            self::PROMOTION_DELETE_SELLER_BUNDLE_ITEM,
-            path: ['id' => $id, 'advertisementId' => $advertisementId],
         );
     }
 
@@ -506,17 +459,17 @@ final class OrderApi
     }
 
     /**
-     * Изменить комплект; скидка опубликованного неизменна
+     * Изменить комплект; состав и скидка — у снятого с продажи
      *
      * @param  string  $id
-     * @param  \Opotopo\SellerApi\Api\Model\UpdateBundleRequestDto|null  $request
+     * @param  \Opotopo\SellerApi\Api\Model\BundleRequestDtoPatch|null  $request
      *
      * @throws \Opotopo\SellerApi\ApiException
      * @throws \Psr\Http\Client\ClientExceptionInterface
      */
     public function promotionPatchSellerBundle(
         string $id,
-        ?\Opotopo\SellerApi\Api\Model\UpdateBundleRequestDto $request = null,
+        ?\Opotopo\SellerApi\Api\Model\BundleRequestDtoPatch $request = null,
     ): \Opotopo\SellerApi\Api\Model\BundleDetailResponseDto {
         return new \Opotopo\SellerApi\Api\Model\BundleDetailResponseDto($this->client->json(
             'PATCH',
@@ -586,7 +539,7 @@ final class OrderApi
     }
 
     /**
-     * Принять либо отклонить возврат после проверки: отклонение — с причиной и фото бакета ORDER_EVIDENCE
+     * Принять либо отклонить возврат после проверки: отклонение — с причиной и фото бакета RETURN_PHOTOS
      *
      * @param  string  $id
      * @param  \Opotopo\SellerApi\Api\Model\ReturnDecisionRequestDto  $request

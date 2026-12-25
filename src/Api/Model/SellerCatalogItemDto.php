@@ -28,6 +28,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string|null $model3dUrl
  * @property-read \Opotopo\SellerApi\Api\Model\Model3dOrientationDto|null $model3dOrientation
  * @property-read \Opotopo\SellerApi\Api\Model\ParcelDto|null $parcel
+ * @property-read \Opotopo\SellerApi\Api\Model\SellerProductCardDto|null $productCard
  * @property-read list<\Opotopo\SellerApi\Api\Model\SellerCatalogVariantDto>|null $variants
  * @property-read \Opotopo\SellerApi\Api\Model\RepositoryPackageDto|null $repositoryPackage
  * @property-read \Opotopo\SellerApi\Api\Model\PackageGitSourceRequestDto|null $packageGitSource
@@ -38,6 +39,7 @@ final class SellerCatalogItemDto extends \Opotopo\SellerApi\ApiModel
         'quantityAt' => \DateTimeImmutable::class,
         'model3dOrientation' => \Opotopo\SellerApi\Api\Model\Model3dOrientationDto::class,
         'parcel' => \Opotopo\SellerApi\Api\Model\ParcelDto::class,
+        'productCard' => \Opotopo\SellerApi\Api\Model\SellerProductCardDto::class,
         'variants' => [\Opotopo\SellerApi\Api\Model\SellerCatalogVariantDto::class],
         'repositoryPackage' => \Opotopo\SellerApi\Api\Model\RepositoryPackageDto::class,
         'packageGitSource' => \Opotopo\SellerApi\Api\Model\PackageGitSourceRequestDto::class,
@@ -70,6 +72,7 @@ final class SellerCatalogItemDto extends \Opotopo\SellerApi\ApiModel
      *     model3dUrl?: string,
      *     model3dOrientation?: \Opotopo\SellerApi\Api\Model\Model3dOrientationDto,
      *     parcel?: \Opotopo\SellerApi\Api\Model\ParcelDto,
+     *     productCard?: \Opotopo\SellerApi\Api\Model\SellerProductCardDto,
      *     variants?: list<\Opotopo\SellerApi\Api\Model\SellerCatalogVariantDto>,
      *     repositoryPackage?: \Opotopo\SellerApi\Api\Model\RepositoryPackageDto,
      *     packageGitSource?: \Opotopo\SellerApi\Api\Model\PackageGitSourceRequestDto,

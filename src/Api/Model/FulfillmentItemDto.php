@@ -16,6 +16,8 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read \DateTimeImmutable|null $revokedAt
  * @property-read \DateTimeImmutable|null $returnUntil
  * @property-read float $returnedQuantity
+ * @property-read float $refundedQuantity
+ * @property-read float $restockedQuantity
  * @property-read string|null $dataDelivery
  * @property-read list<\Opotopo\SellerApi\Api\Model\DataDeliveryMaskDto> $dataDeliveries
  * @property-read string|null $buyerDataLabel
@@ -47,6 +49,8 @@ final class FulfillmentItemDto extends \Opotopo\SellerApi\ApiModel
      *     revokedAt?: string,
      *     returnUntil?: string,
      *     returnedQuantity: float,
+     *     refundedQuantity: float,
+     *     restockedQuantity: float,
      *     dataDelivery?: string,
      *     dataDeliveries: list<\Opotopo\SellerApi\Api\Model\DataDeliveryMaskDto>,
      *     buyerDataLabel?: string,

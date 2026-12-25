@@ -3,16 +3,18 @@
 namespace Opotopo\SellerApi\Api\Model;
 
 /**
- * @property-read string $advertisementId
+ * @property-read string $status
+ * @property-read list<string> $reasons
  */
-final class AddBundleItemRequestDto extends \Opotopo\SellerApi\ApiModel
+final class SellerProductCardCheckDto extends \Opotopo\SellerApi\ApiModel
 {
     protected const TYPES = [
     ];
 
     /**
      * @param  array{
-     *     advertisementId: string,
+     *     status: string,
+     *     reasons: list<string>,
      * }  $data
      */
     public function __construct(array $data = [])

@@ -3,20 +3,22 @@
 namespace Opotopo\SellerApi\Api\Model;
 
 /**
- * @property-read string|null $title
+ * @property-read list<string> $advertisementIds
+ * @property-read string $title
  * @property-read string|null $description
- * @property-read int|null $bundleDiscountPercent
+ * @property-read int $bundleDiscountPercent
  */
-final class UpdateBundleRequestDto extends \Opotopo\SellerApi\ApiModel
+final class BundleRequestDto extends \Opotopo\SellerApi\ApiModel
 {
     protected const TYPES = [
     ];
 
     /**
      * @param  array{
-     *     title?: string,
+     *     advertisementIds: list<string>,
+     *     title: string,
      *     description?: string|null,
-     *     bundleDiscountPercent?: int,
+     *     bundleDiscountPercent: int,
      * }  $data
      */
     public function __construct(array $data = [])

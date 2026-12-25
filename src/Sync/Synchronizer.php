@@ -15,6 +15,7 @@ use Opotopo\SellerApi\Catalog\ItemFailure;
 use Opotopo\SellerApi\Catalog\KeyedCatalogSource;
 use Opotopo\SellerApi\ClientConfig;
 use Opotopo\SellerApi\Files\FileUploader;
+use Opotopo\SellerApi\Problem;
 use Opotopo\SellerApi\SellerApiClient;
 
 final class Synchronizer
@@ -233,7 +234,7 @@ final class Synchronizer
             $result = $response['results'][$position] ?? [];
             $categories[$index] = isset($result['categoryId'])
                 ? (string) $result['categoryId']
-                : new ItemFailure((string) ($result['error'] ?? ItemFailure::VALIDATION_ERROR), $result['errorDetails'] ?? []);
+                : new ItemFailure((string) ($result['error'] ?? ItemFailure::VALIDATION_ERROR), $result['errorDetails'] ?? [], $result['errorText'] ?? null);
         }
 
         return $categories;
@@ -301,6 +302,9 @@ final class Synchronizer
             $reasons[$sources[$fileId] ?? $fileId] = $reason;
         }
         $result['errorDetails'][self::SCAN_REJECTIONS_DETAIL] = $reasons;
+        if (isset($result['errorText'])) {
+            $result['errorText'] = Problem::detailed($result['errorText'], $reasons);
+        }
 
         return $result;
     }
@@ -311,6 +315,7 @@ final class Synchronizer
         $advertisementId = $result['advertisementId'] ?? null;
         $error = $result['error'] ?? null;
         $details = $error === null ? null : ($result['errorDetails'] ?? null);
+        $text = $error === null ? null : ($result['errorText'] ?? null);
         $current = new ItemState(
             $item->key,
             $item->sku,
@@ -319,6 +324,8 @@ final class Synchronizer
             $error,
             $details,
             $error === null ? new DateTimeImmutable : $state?->syncedAt,
+            $text,
+            $error === null ? array_intersect_key($result, array_flip(ItemState::REMARKS)) ?: null : $state?->remarks,
         );
         // OTO-CLI-0175
         if (self::moved($state, $advertisementId)) {
@@ -339,7 +346,7 @@ final class Synchronizer
             $report->unsupportedModel($catalog, $item->sku, $result['unsupportedModel3dUrl']);
         }
         if ($error !== null) {
-            $report->fail($catalog, $item->sku, $error, $details);
+            $report->fail($catalog, $item->sku, $error, $details, $text);
         } elseif ($result['created'] ?? false) {
             $report->created++;
         } else {
@@ -358,8 +365,10 @@ final class Synchronizer
             $failure->error,
             $failure->details ?: null,
             $state?->syncedAt,
+            $failure->text,
+            $state?->remarks,
         ));
-        $report->fail($catalog, $item->sku, $failure->error, $failure->details);
+        $report->fail($catalog, $item->sku, $failure->error, $failure->details, $failure->text);
     }
 
     private function save(string $catalog, array &$known, ItemState $state): void

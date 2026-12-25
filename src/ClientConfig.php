@@ -11,5 +11,6 @@ final class ClientConfig
         public readonly bool $publish = true,
         public readonly int $retryTimes = 3,
         public readonly int $retrySleepMs = 1000,
+        public readonly ?string $language = null,
     ) {}
 }

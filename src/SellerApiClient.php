@@ -24,6 +24,8 @@ class SellerApiClient
 
     private const ACCEPT_HEADER = 'Accept';
 
+    private const LANGUAGE_HEADER = 'Accept-Language';
+
     private const RETRY_AFTER_HEADER = 'Retry-After';
 
     private const JSON = 'application/json';
@@ -123,9 +125,11 @@ class SellerApiClient
             }
         }
 
-        return $this->requests
+        $request = $this->requests
             ->createRequest($method, rtrim($this->config->url, '/').$uri.($parameters === [] ? '' : '?'.implode('&', $parameters)))
             ->withHeader(self::API_KEY_HEADER, $this->config->key);
+
+        return $this->config->language === null ? $request : $request->withHeader(self::LANGUAGE_HEADER, $this->config->language);
     }
 
     private function send(RequestInterface $request): ResponseInterface

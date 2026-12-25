@@ -20,6 +20,7 @@ final class WebhookReceiver
         'order.purchase.created' => PurchaseCreated::class,
         'order.purchase.revoked' => PurchaseRevoked::class,
         'order.fulfillment.status.changed' => FulfillmentStatusChanged::class,
+        'order.return.status.changed' => ReturnStatusChanged::class,
     ];
 
     public function __construct(

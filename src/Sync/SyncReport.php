@@ -22,13 +22,14 @@ final class SyncReport
 
     public array $unsupportedModels = [];
 
-    public function fail(string $catalog, string $sku, string $error, ?array $details): void
+    public function fail(string $catalog, string $sku, string $error, ?array $details, ?string $text = null): void
     {
         $this->failures[] = [
             'catalog' => $catalog,
             'sku' => $sku,
             'error' => $error,
             'details' => $details ?? [],
+            'text' => $text,
         ];
     }
 

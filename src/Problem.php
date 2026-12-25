@@ -8,12 +8,27 @@ final class Problem
 {
     private const SEPARATOR = '; ';
 
-    public static function message(Throwable $failure): string
+    private const DETAILS_SEPARATOR = ' — ';
+
+    public static function message(Throwable $failure, array $details = []): string
     {
         $problem = $failure instanceof ApiException ? $failure->problem() : [];
-        $details = self::details(is_array($problem['details'] ?? null) ? $problem['details'] : []);
+        $reasons = is_array($problem['errors'] ?? null) ? array_unique(array_filter($problem['errors'], 'is_string')) : [];
 
-        return implode(' — ', array_filter([$problem['detail'] ?? $problem['title'] ?? $failure->getMessage(), $details]));
+        return self::detailed(
+            implode(self::SEPARATOR, $reasons) ?: $problem['detail'] ?? $problem['title'] ?? $failure->getMessage(),
+            (is_array($problem['details'] ?? null) ? $problem['details'] : []) + $details,
+        );
+    }
+
+    public static function reason(string $error, ?string $text, ?array $details): string
+    {
+        return $text ?? self::detailed($error, $details ?? []);
+    }
+
+    public static function detailed(string $reason, array $details): string
+    {
+        return implode(self::DETAILS_SEPARATOR, array_filter([$reason, self::details($details)]));
     }
 
     public static function details(array $details): string

@@ -7,6 +7,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use InvalidArgumentException;
+use Opotopo\SellerApi\Api\Model\ProductClassifier;
 use Opotopo\SellerApi\Files\FileSource;
 use Opotopo\SellerApi\JsonNumber;
 use SplFileInfo;
@@ -28,6 +29,8 @@ final class ItemBuilder
     private const ORIENTATION_AXES = ['rollDeg', 'pitchDeg', 'yawDeg'];
 
     private const PARCEL_SIZES = ['weight', 'length', 'width', 'height'];
+
+    private const TNVED_DIGITS = 10;
 
     private const YES = 'да';
 
@@ -140,6 +143,11 @@ final class ItemBuilder
         $parcel = self::parcel($record, $mapping['parcel'] ?? []);
         if ($parcel !== null) {
             $payload['parcel'] = $parcel;
+        }
+
+        $productCard = self::productCard($record, $mapping['product_card'] ?? []);
+        if ($productCard !== null) {
+            $payload['productCard'] = $productCard;
         }
 
         $package = $mapping['package'] ?? [];
@@ -374,6 +382,19 @@ final class ItemBuilder
         $packaging = self::text(self::value($record, $mapping['packaging'] ?? null));
 
         return $parcel === null || $packaging === null ? $parcel : $parcel + ['packaging' => $packaging];
+    }
+
+    // OTO-CLI-0178
+    private static function productCard(ItemRecord $record, array $mapping): ?array
+    {
+        $code = trim(self::text(self::value($record, $mapping['code'] ?? null)) ?? '');
+        if ($code === '') {
+            return null;
+        }
+        $classifier = self::text(self::value($record, $mapping['classifier'] ?? null))
+            ?? (preg_match_all('/\d/', $code) === self::TNVED_DIGITS ? ProductClassifier::TNVED : ProductClassifier::OKPD2);
+
+        return ['classifier' => $classifier, 'code' => $code];
     }
 
     private static function orientation(mixed $value): ?array
