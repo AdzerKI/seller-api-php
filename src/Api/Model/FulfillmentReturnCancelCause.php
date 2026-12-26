@@ -15,4 +15,6 @@ final class FulfillmentReturnCancelCause
     public const RETURNED_TO_SENDER = 'RETURNED_TO_SENDER';
 
     public const LOST = 'LOST';
+
+    public const RECEIVED = 'RECEIVED';
 }

@@ -24,6 +24,8 @@ final class FulfillmentAction
 
     public const CANCEL = 'CANCEL';
 
+    public const REFUSE = 'REFUSE';
+
     public const _RETURN = 'RETURN';
 
     public const CLAIM_RETURN = 'CLAIM_RETURN';

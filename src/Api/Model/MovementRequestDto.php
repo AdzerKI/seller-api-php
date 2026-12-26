@@ -13,6 +13,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string|null $debtCounterpartyId
  * @property-read \DateTimeImmutable|null $debtDueOn
  * @property-read \Opotopo\SellerApi\Api\Model\RecurrenceRule|null $debtRecurrence
+ * @property-read string|null $settlementPlace
  * @property-read string|null $buyerPhone
  * @property-read string|null $buyerEmail
  * @property-read \Opotopo\SellerApi\Api\Model\VeterinaryRecipientDto|null $recipient
@@ -44,6 +45,7 @@ final class MovementRequestDto extends \Opotopo\SellerApi\ApiModel
      *     debtCounterpartyId?: string|null,
      *     debtDueOn?: string|null,
      *     debtRecurrence?: \Opotopo\SellerApi\Api\Model\RecurrenceRule|null,
+     *     settlementPlace?: string|null,
      *     buyerPhone?: string|null,
      *     buyerEmail?: string|null,
      *     recipient?: \Opotopo\SellerApi\Api\Model\VeterinaryRecipientDto|null,

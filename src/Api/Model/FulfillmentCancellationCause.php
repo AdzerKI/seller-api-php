@@ -15,4 +15,6 @@ final class FulfillmentCancellationCause
     public const SHIPMENT_RETURNED = 'SHIPMENT_RETURNED';
 
     public const SHIPMENT_LOST = 'SHIPMENT_LOST';
+
+    public const RECEIPT_REFUSED = 'RECEIPT_REFUSED';
 }

@@ -23,6 +23,16 @@ final class DispatchForm
 
     public const DROP_OFF_POINT = 'dropOffPointId';
 
+    public const COURIER_DATE = 'courierDate';
+
+    public const COURIER_FROM = 'from';
+
+    public const COURIER_TO = 'to';
+
+    public const COURIER_HOURS = [self::COURIER_FROM, self::COURIER_TO];
+
+    public const COURIER_DAYS = 'courierDays';
+
     public const SIZES = ['weight', 'length', 'width', 'height'];
 
     public const LINES = 'lines';
@@ -46,10 +56,24 @@ final class DispatchForm
         return new DispatchFulfillmentRequestDto(match (true) {
             $fulfillment->method === self::OWN_DELIVERY => self::tracking($fulfillment, $fields),
             in_array($fulfillment->method, self::CARRIER, true) => array_filter(
-                self::texts($fields, [self::DROP_OFF_POINT]) + ['places' => self::places($fulfillment, $places, $grams, $centimeters)],
+                self::handover($fields) + ['places' => self::places($fulfillment, $places, $grams, $centimeters)],
             ),
             default => [],
         });
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function handover(array $fields): array
+    {
+        $point = self::texts($fields, [self::DROP_OFF_POINT]);
+        $date = self::texts($fields, [self::COURIER_DATE])[self::COURIER_DATE] ?? null;
+        if ($point !== [] || $date === null) {
+            return $point;
+        }
+
+        return ['courierWindow' => ['date' => $date] + self::texts((array) ($fields[self::COURIER_DAYS][$date] ?? []), self::COURIER_HOURS)];
     }
 
     /**

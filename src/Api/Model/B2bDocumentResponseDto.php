@@ -4,7 +4,7 @@ namespace Opotopo\SellerApi\Api\Model;
 
 /**
  * @property-read string $id
- * @property-read string $organizationId
+ * @property-read string|null $organizationId
  * @property-read string|null $organizationName
  * @property-read string|null $organizationInn
  * @property-read string $counterpartyId
@@ -84,7 +84,7 @@ final class B2bDocumentResponseDto extends \Opotopo\SellerApi\ApiModel
     /**
      * @param  array{
      *     id: string,
-     *     organizationId: string,
+     *     organizationId?: string,
      *     organizationName?: string,
      *     organizationInn?: string,
      *     counterpartyId: string,

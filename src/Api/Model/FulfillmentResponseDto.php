@@ -9,6 +9,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string $sellerId
  * @property-read string|null $organizationId
  * @property-read string|null $payerOrganizationId
+ * @property-read string|null $basketId
  * @property-read string|null $sellerName
  * @property-read string $method
  * @property-read string $status
@@ -83,6 +84,7 @@ final class FulfillmentResponseDto extends \Opotopo\SellerApi\ApiModel
      *     sellerId: string,
      *     organizationId?: string,
      *     payerOrganizationId?: string,
+     *     basketId?: string,
      *     sellerName?: string,
      *     method: string,
      *     status: string,

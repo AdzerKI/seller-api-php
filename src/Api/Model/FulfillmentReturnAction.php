@@ -8,6 +8,8 @@ final class FulfillmentReturnAction
 
     public const CANCEL = 'CANCEL';
 
+    public const AMEND = 'AMEND';
+
     public const RECEIVE = 'RECEIVE';
 
     public const ACCEPT = 'ACCEPT';

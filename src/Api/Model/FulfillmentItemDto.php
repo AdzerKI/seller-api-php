@@ -13,6 +13,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read float $quantity
  * @property-read string $quantityUnit
  * @property-read float $amount
+ * @property-read bool $marked
  * @property-read \DateTimeImmutable|null $revokedAt
  * @property-read \DateTimeImmutable|null $returnUntil
  * @property-read float $returnedQuantity
@@ -46,6 +47,7 @@ final class FulfillmentItemDto extends \Opotopo\SellerApi\ApiModel
      *     quantity: float,
      *     quantityUnit: string,
      *     amount: float,
+     *     marked: bool,
      *     revokedAt?: string,
      *     returnUntil?: string,
      *     returnedQuantity: float,

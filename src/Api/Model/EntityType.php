@@ -104,6 +104,8 @@ final class EntityType
 
     public const SHIPMENT_CLAIM = 'SHIPMENT_CLAIM';
 
+    public const PARCEL = 'PARCEL';
+
     public const CHAIN_LINK = 'CHAIN_LINK';
 
     public const EXPECTED_INBOUND_PAYMENT = 'EXPECTED_INBOUND_PAYMENT';

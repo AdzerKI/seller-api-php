@@ -8,6 +8,12 @@ final class ProductCardCheckReason
 
     public const MARKED_PRODUCT = 'MARKED_PRODUCT';
 
+    public const SELLER_NOT_PARTICIPANT = 'SELLER_NOT_PARTICIPANT';
+
+    public const GTIN_MISSING = 'GTIN_MISSING';
+
+    public const GTIN_NOT_FOUND = 'GTIN_NOT_FOUND';
+
     public const DOCUMENT_MISSING = 'DOCUMENT_MISSING';
 
     public const DOCUMENT_NOT_FOUND = 'DOCUMENT_NOT_FOUND';

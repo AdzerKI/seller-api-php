@@ -64,6 +64,8 @@ final class FileBucket
 
     public const RETURN_PHOTOS = 'RETURN_PHOTOS';
 
+    public const PARCEL_PHOTOS = 'PARCEL_PHOTOS';
+
     public const RELEASE_MEDIA = 'RELEASE_MEDIA';
 
     public const SERVICE_LOGOS = 'SERVICE_LOGOS';

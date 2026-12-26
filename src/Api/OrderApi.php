@@ -8,6 +8,8 @@ final class OrderApi
 {
     public const FULFILLMENT_CANCEL = '/rest/v1/order/seller/fulfillments/{id}/cancel';
 
+    public const FULFILLMENT_COURIER_DAYS = '/rest/v1/order/seller/fulfillments/{id}/courier-days';
+
     public const FULFILLMENT_DELIVER_DATA = '/rest/v1/order/seller/fulfillments/{id}/data-deliveries';
 
     public const FULFILLMENT_DISPATCH = '/rest/v1/order/seller/fulfillments/{id}/dispatch';
@@ -84,6 +86,25 @@ final class OrderApi
             path: ['id' => $id],
             body: $request,
             idempotencyKey: $idempotencyKey ?? SellerApiClient::idempotencyKey(),
+        ));
+    }
+
+    /**
+     * Дни забора курьером службы у адреса расчёта доставки заказа
+     *
+     * @param  string  $id
+     * @return list<Model\CourierDayResponseDto>
+     *
+     * @throws \Opotopo\SellerApi\ApiException
+     * @throws \Psr\Http\Client\ClientExceptionInterface
+     */
+    public function fulfillmentCourierDays(
+        string $id,
+    ): array {
+        return Model\CourierDayResponseDto::list($this->client->json(
+            'GET',
+            self::FULFILLMENT_COURIER_DAYS,
+            path: ['id' => $id],
         ));
     }
 

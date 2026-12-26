@@ -8,6 +8,8 @@ final class FulfillmentMethod
 
     public const SELLER_PICKUP = 'SELLER_PICKUP';
 
+    public const ON_SITE = 'ON_SITE';
+
     public const CARRIER_DELIVERY = 'CARRIER_DELIVERY';
 
     public const CARRIER_POINT = 'CARRIER_POINT';

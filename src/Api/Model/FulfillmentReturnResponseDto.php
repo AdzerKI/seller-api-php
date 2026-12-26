@@ -6,6 +6,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string $id
  * @property-read string $fulfillmentId
  * @property-read string $kind
+ * @property-read bool $beforeReceipt
  * @property-read string $status
  * @property-read string|null $reason
  * @property-read string|null $description
@@ -17,6 +18,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read bool $ownDelivery
  * @property-read string $deliveryPayer
  * @property-read float|null $deliveryPrice
+ * @property-read float|null $refundAmount
  * @property-read float|null $cancellationFee
  * @property-read string|null $dropOffPointId
  * @property-read string $recipientName
@@ -48,6 +50,7 @@ final class FulfillmentReturnResponseDto extends \Opotopo\SellerApi\ApiModel
      *     id: string,
      *     fulfillmentId: string,
      *     kind: string,
+     *     beforeReceipt: bool,
      *     status: string,
      *     reason?: string,
      *     description?: string,
@@ -59,6 +62,7 @@ final class FulfillmentReturnResponseDto extends \Opotopo\SellerApi\ApiModel
      *     ownDelivery: bool,
      *     deliveryPayer: string,
      *     deliveryPrice?: float,
+     *     refundAmount?: float,
      *     cancellationFee?: float,
      *     dropOffPointId?: string,
      *     recipientName: string,

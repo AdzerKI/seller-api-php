@@ -14,8 +14,6 @@ final class DisputeReason
 
     public const WRONG_FORMAT = 'WRONG_FORMAT';
 
-    public const DAMAGED_IN_DELIVERY = 'DAMAGED_IN_DELIVERY';
-
     public const RETURN_REJECTED = 'RETURN_REJECTED';
 
     public const OTHER = 'OTHER';

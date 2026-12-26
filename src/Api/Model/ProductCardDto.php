@@ -6,6 +6,7 @@ namespace Opotopo\SellerApi\Api\Model;
  * @property-read string $classifier
  * @property-read string $code
  * @property-read list<\Opotopo\SellerApi\Api\Model\ProductCardDocumentDto>|null $documents
+ * @property-read list<string>|null $gtins
  */
 final class ProductCardDto extends \Opotopo\SellerApi\ApiModel
 {
@@ -18,6 +19,7 @@ final class ProductCardDto extends \Opotopo\SellerApi\ApiModel
      *     classifier: string,
      *     code: string,
      *     documents?: list<\Opotopo\SellerApi\Api\Model\ProductCardDocumentDto>,
+     *     gtins?: list<string>,
      * }  $data
      */
     public function __construct(array $data = [])

@@ -16,6 +16,8 @@ final class RejectionType
 
     public const KEYWORD_STUFFING = 'KEYWORD_STUFFING';
 
+    public const CONTACT = 'CONTACT';
+
     public const OFFENSIVE_LANGUAGE = 'OFFENSIVE_LANGUAGE';
 
     public const DUPLICATE = 'DUPLICATE';
